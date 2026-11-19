@@ -66,11 +66,26 @@
     --bf-col-gap:               {{ col_gap }}px;
     --bf-pt:                    {{ pt_desktop }}px;
     --bf-pb:                    {% if show_wordmark and wordmark_text != blank %}8px{% else %}{{ pb_desktop }}px{% endif %};
-    --bf-mobile-pt:             {{ pt_mobile }}px;
-    --bf-mobile-pb:             {% if show_wordmark and wordmark_text != blank %}6px{% else %}{{ pb_mobile }}px{% endif %};
     --bf-brand-heading-size:    {{ serif_font }}px;
     --bf-newsletter-heading-size: {{ nl_heading_size }}px;
-    --bf-wordmark-size:         clamp(5.5rem, 28.5vw, {{ wordmark_size | at_least: 520 }}px);
+    --bf-wordmark-size:         clamp(8rem, 28vw, {{ wordmark_size | at_least: 520 }}px);
+  }
+
+  @media (max-width: 1199px) {
+    #shopify-section-{{ section.id }} .bloom-footer {
+      --bf-wordmark-size:         clamp(6rem, 26vw, 260px);
+      --bf-newsletter-heading-size: clamp(28px, 4.5vw, {{ nl_heading_size }}px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bloom-footer {
+      --bf-pt:                    {{ pt_mobile }}px;
+      --bf-pb:                    {% if show_wordmark and wordmark_text != blank %}6px{% else %}{{ pb_mobile }}px{% endif %};
+      --bf-brand-heading-size:    {{ serif_font | times: 0.78 | at_least: 24 | round }}px;
+      --bf-newsletter-heading-size: clamp(24px, 6.5vw, {{ nl_heading_size | times: 0.75 | at_least: 26 | round }}px);
+      --bf-wordmark-size:         clamp(3.5rem, 25.5vw, 125px);
+    }
   }
 {%- endstyle -%}
 
