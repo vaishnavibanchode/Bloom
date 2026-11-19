@@ -463,19 +463,17 @@
    -------------------------------------------------------------------------- */
 .bloom-footer__wordmark-wrap {
   position: relative;
-  overflow: hidden;
-  margin-top: 6px;
-  padding-top: 4px;
-  padding-bottom: 0;
+  overflow: visible;
+  margin-top: 14px;
+  padding-top: 8px;
+  padding-bottom: 24px;
   pointer-events: none;
   user-select: none;
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  /* Natural crop: allow bottom of letters to bleed slightly beyond boundary,
-     while the top of the letters remains 100% visible and unclipped */
-  max-height: calc(var(--bf-wordmark-size) * 0.74);
+  align-items: center;
+  max-height: none;
 }
 
 .bloom-footer__wordmark {
@@ -483,8 +481,8 @@
   font-weight: 400;
   font-size: var(--bf-wordmark-size);
   color: var(--bf-wordmark-color);
-  letter-spacing: -0.015em;
-  line-height: 0.88;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
   white-space: nowrap;
   display: block;
   text-align: center;
@@ -492,7 +490,8 @@
   margin: 0 auto;
   padding: 0 16px;
   box-sizing: border-box;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -683,14 +682,17 @@
   }
 
   .bloom-footer__wordmark-wrap {
-    margin-top: 8px;
-    padding-top: 4px;
-    max-height: calc(var(--bf-wordmark-size) * 0.78);
+    margin-top: 10px;
+    padding-top: 6px;
+    padding-bottom: 18px;
+    max-height: none;
+    overflow: visible;
   }
 
   .bloom-footer__wordmark {
     font-size: var(--bf-wordmark-size);
     padding: 0 12px;
+    line-height: 1.05;
   }
 }
 
