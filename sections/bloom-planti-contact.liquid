@@ -1,0 +1,447 @@
+{{ 'bloom-planti-contact.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign section_st      = section.settings
+  assign heading_text    = section_st.heading | default: 'Drop us a line.'
+  assign subtitle_text   = section_st.subtitle | default: 'Our dedicated support team is available to ensure you have the best shopping experience. Contact us anytime!'
+  assign name_ph         = section_st.name_placeholder | default: 'Name'
+  assign email_ph        = section_st.email_placeholder | default: 'Email *'
+  assign phone_ph        = section_st.phone_placeholder | default: 'Phone number'
+  assign subject_ph      = section_st.subject_placeholder | default: 'Subject'
+  assign subject_list    = section_st.subject_options | default: 'Order Inquiry,Plant Care Advice,Shipping & Delivery,Wholesale & Gifting,Returns & Exchanges,Other' | split: ','
+  assign message_ph      = section_st.message_placeholder | default: 'Your message here...'
+  assign submit_label    = section_st.button_label | default: 'SEND MESSAGE'
+  assign success_msg     = section_st.success_message | default: 'Thank you for reaching out! Our team will get back to you shortly.'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .bloom-contact-section {
+    --bc-bg:           {{ section_st.background_color | default: '#FAF9F0' }};
+    --bc-card-bg:      {{ section_st.card_background_color | default: '#ECECE4' }};
+    --bc-icon-bg:      {{ section_st.card_background_color | default: '#ECECE4' }};
+    --bc-forest:       {{ section_st.accent_color | default: '#234332' }};
+    --bc-text:         {{ section_st.text_color | default: '#364F40' }};
+    --bc-max-width:    {{ section_st.container_max_width | default: 1360 }}px;
+    --bc-pt:           {{ section_st.padding_top | default: 84 }}px;
+    --bc-pb:           {{ section_st.padding_bottom | default: 96 }}px;
+    --bc-pt-mb:        {{ section_st.mobile_padding_top | default: 44 }}px;
+    --bc-pb-mb:        {{ section_st.mobile_padding_bottom | default: 56 }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="bloom-planti-contact-{{ section.id }}"
+  class="bloom-contact-section"
+  data-section-id="{{ section.id }}"
+>
+  <div class="bloom-contact__container">
+    <div class="bloom-contact__grid">
+
+      <!-- ================================================================
+           LEFT COLUMN: Editorial Heading, Subtitle & Contact Info Cards
+           ================================================================ -->
+      <div class="bloom-contact__info-col">
+        {%- if heading_text != blank -%}
+          <h1 class="bloom-contact__heading">{{ heading_text }}</h1>
+        {%- endif -%}
+
+        {%- if subtitle_text != blank -%}
+          <p class="bloom-contact__subtitle">{{ subtitle_text }}</p>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="bloom-contact__items">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign b_st      = block.settings
+                assign icon_type = b_st.icon_type | default: 'location'
+                assign b_label   = b_st.label
+                assign b_value   = b_st.value
+                assign b_link    = b_st.link
+              -%}
+              <li class="bloom-contact__item" {{ block.shopify_attributes }}>
+                <div class="bloom-contact__item-icon" aria-hidden="true">
+                  {%- case icon_type -%}
+                    {%- when 'email' -%}
+                      <svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                        <path d="M4 7l8 6 8-6"></path>
+                      </svg>
+                    {%- when 'phone' -%}
+                      <svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                      </svg>
+                    {%- when 'clock' -%}
+                      <svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                      </svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                  {%- endcase -%}
+                </div>
+
+                <div class="bloom-contact__item-text">
+                  {%- if b_label != blank -%}
+                    <span class="bloom-contact__item-label">{{ b_label }}</span>
+                  {%- endif -%}
+
+                  {%- if b_value != blank -%}
+                    {%- if b_link != blank -%}
+                      <a href="{{ b_link }}" class="bloom-contact__item-value">{{ b_value }}</a>
+                    {%- elsif icon_type == 'email' -%}
+                      <a href="mailto:{{ b_value | strip }}" class="bloom-contact__item-value">{{ b_value }}</a>
+                    {%- elsif icon_type == 'phone' -%}
+                      <a href="tel:{{ b_value | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}" class="bloom-contact__item-value">{{ b_value }}</a>
+                    {%- else -%}
+                      <span class="bloom-contact__item-value">{{ b_value }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <!-- ================================================================
+           RIGHT COLUMN: Soft Stone-Beige Rounded Contact Form Card
+           ================================================================ -->
+      <div class="bloom-contact__form-card">
+        {%- form 'contact', id: 'BloomPlantiContactForm', class: 'bloom-contact__form' -%}
+
+          {%- if form.posted_successfully? -%}
+            <div class="bloom-contact__status bloom-contact__status--success" role="status">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>{{ success_msg }}</span>
+            </div>
+          {%- elsif form.errors -%}
+            <div class="bloom-contact__status bloom-contact__status--error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="bloom-contact__row-2col">
+            <div class="bloom-contact__field">
+              <label for="bloom-contact-name-{{ section.id }}" class="bloom-contact__sr-only">{{ name_ph }}</label>
+              <input
+                type="text"
+                id="bloom-contact-name-{{ section.id }}"
+                name="contact[name]"
+                class="bloom-contact__input"
+                autocomplete="name"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                placeholder="{{ name_ph }}"
+              >
+            </div>
+
+            <div class="bloom-contact__field">
+              <label for="bloom-contact-email-{{ section.id }}" class="bloom-contact__sr-only">{{ email_ph }}</label>
+              <input
+                type="email"
+                id="bloom-contact-email-{{ section.id }}"
+                name="contact[email]"
+                class="bloom-contact__input"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ email_ph }}"
+                required
+                aria-required="true"
+              >
+            </div>
+          </div>
+
+          <div class="bloom-contact__field">
+            <label for="bloom-contact-phone-{{ section.id }}" class="bloom-contact__sr-only">{{ phone_ph }}</label>
+            <input
+              type="tel"
+              id="bloom-contact-phone-{{ section.id }}"
+              name="contact[phone]"
+              class="bloom-contact__input"
+              autocomplete="tel"
+              pattern="[0-9\-\+\s\(\)]*"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              placeholder="{{ phone_ph }}"
+            >
+          </div>
+
+          <div class="bloom-contact__field">
+            <label for="bloom-contact-subject-{{ section.id }}" class="bloom-contact__sr-only">{{ subject_ph }}</label>
+            <select
+              id="bloom-contact-subject-{{ section.id }}"
+              name="contact[subject]"
+              class="bloom-contact__select is-placeholder"
+              onchange="this.classList.toggle('is-placeholder', this.value === '')"
+            >
+              <option value="" selected>{{ subject_ph }}</option>
+              {%- for opt in subject_list -%}
+                {%- assign clean_opt = opt | strip -%}
+                {%- if clean_opt != blank -%}
+                  <option value="{{ clean_opt | escape }}">{{ clean_opt }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+            <span class="bloom-contact__select-arrow" aria-hidden="true">
+              <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="bloom-contact__field">
+            <label for="bloom-contact-message-{{ section.id }}" class="bloom-contact__sr-only">{{ message_ph }}</label>
+            <textarea
+              id="bloom-contact-message-{{ section.id }}"
+              name="contact[body]"
+              class="bloom-contact__textarea"
+              placeholder="{{ message_ph }}"
+              required
+              aria-required="true"
+            >{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+          </div>
+
+          <div class="bloom-contact__submit-wrap">
+            <button type="submit" class="bloom-contact__submit">
+              <span>{{ submit_label }}</span>
+              <span class="bloom-contact__submit-arrow" aria-hidden="true">
+                <svg viewBox="0 0 12 12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2.5" y1="9.5" x2="9.5" y2="2.5"></line>
+                  <polyline points="4 2.5 9.5 2.5 9.5 8"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bloom Planti Contact",
+  "tag": "section",
+  "class": "section-bloom-planti-contact",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading & Intro"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Drop us a line."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Our dedicated support team is available to ensure you have the best shopping experience. Contact us anytime!"
+    },
+    {
+      "type": "header",
+      "content": "Contact Form Settings"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email *"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "subject_placeholder",
+      "label": "Subject placeholder",
+      "default": "Subject"
+    },
+    {
+      "type": "text",
+      "id": "subject_options",
+      "label": "Subject options (comma-separated)",
+      "default": "Order Inquiry,Plant Care Advice,Shipping & Delivery,Wholesale & Gifting,Returns & Exchanges,Other"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder",
+      "default": "Your message here..."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button label",
+      "default": "SEND MESSAGE"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success confirmation message",
+      "default": "Thank you for reaching out! Our team will get back to you shortly."
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Page background color",
+      "default": "#FAF9F0"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Form card & icon circle color",
+      "default": "#ECECE4"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Primary forest color (Heading & Button)",
+      "default": "#234332"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text color",
+      "default": "#364F40"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Max container width (px)",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "default": 1360
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop padding top (px)",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop padding bottom (px)",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile padding top (px)",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile padding bottom (px)",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contact_item",
+      "name": "Contact Detail",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon",
+          "default": "location",
+          "options": [
+            { "value": "location", "label": "Location Pin" },
+            { "value": "email", "label": "Email Envelope" },
+            { "value": "phone", "label": "Phone" },
+            { "value": "clock", "label": "Hours / Clock" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Title",
+          "default": "Office Address:"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Details",
+          "default": "742 Evergreen Terrace, Portland, OR 97205, United States"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional custom link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bloom Planti Contact",
+      "blocks": [
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon_type": "location",
+            "label": "Office Address:",
+            "value": "742 Evergreen Terrace, Portland, OR 97205, United States"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon_type": "email",
+            "label": "Reach us directly",
+            "value": "support@bloomgardening.com"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon_type": "phone",
+            "label": "Give us a call",
+            "value": "+91 98765 43210"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
