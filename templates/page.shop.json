@@ -12,7 +12,7 @@
     "main": {
       "type": "bloom-planti-shop",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "heading": "Shop All Plants",
         "subtitle": "Explore our complete collection of healthy indoor plants and handcrafted ceramic & terracotta planters.",
         "collection": "",
