@@ -10,8 +10,36 @@
 {
   "sections": {
     "main": {
-      "type": "page-default",
-      "settings": {}
+      "type": "bloom-planti-collections",
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "CURATED SPACES",
+        "heading": "Our Plant Collections",
+        "subtitle": "Find the right greenery for every room, light level, and lifestyle—thoughtfully curated and paired with handcrafted planters.",
+        "enable_search": true,
+        "search_placeholder": "Search collections...",
+        "shop_all_label": "VIEW ALL PLANTS",
+        "include_all_collection": false,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "image_ratio": "4/5",
+        "show_product_count": true,
+        "show_description": true,
+        "show_bottom_callout": true,
+        "callout_heading": "Need help choosing the right plant?",
+        "callout_text": "Read our plant care guides or explore every houseplant and planter across our full catalog.",
+        "secondary_label": "READ PLANT FAQS",
+        "secondary_link": "shopify://pages/faqs",
+        "background_color": "#FAF9F0",
+        "card_background_color": "#ECECE4",
+        "accent_color": "#234332",
+        "text_color": "#364F40",
+        "container_max_width": 1440,
+        "padding_top": 60,
+        "padding_bottom": 84,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 56
+      }
     }
   },
   "order": [

@@ -1,0 +1,533 @@
+{{ 'bloom-planti-collections.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign section_st   = section.settings
+  assign col_title    = section_st.heading | default: page.title | default: 'Our Plant Collections'
+  assign col_subtitle = section_st.subtitle | default: 'Find the right greenery for every room, light level, and lifestyle—thoughtfully curated and paired with handcrafted planters.'
+  assign cols_desktop = section_st.columns_desktop | default: 4
+  assign cols_mobile  = section_st.columns_mobile | default: '2'
+  assign ratio_val    = section_st.image_ratio | default: '4/5'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .bloom-collections-section {
+    --bcol-bg:        {{ section_st.background_color | default: '#FAF9F0' }};
+    --bcol-card-bg:   {{ section_st.card_background_color | default: '#ECECE4' }};
+    --bcol-forest:    {{ section_st.accent_color | default: '#234332' }};
+    --bcol-text:      {{ section_st.text_color | default: '#364F40' }};
+    --bcol-max-width: {{ section_st.container_max_width | default: 1440 }}px;
+    --bcol-cols:      {{ cols_desktop }};
+    --bcol-cols-mb:   {{ cols_mobile }};
+    --bcol-ratio:     {{ ratio_val }};
+    --bcol-pt:        {{ section_st.padding_top | default: 60 }}px;
+    --bcol-pb:        {{ section_st.padding_bottom | default: 84 }}px;
+    --bcol-pt-mb:     {{ section_st.mobile_padding_top | default: 40 }}px;
+    --bcol-pb-mb:     {{ section_st.mobile_padding_bottom | default: 56 }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="bloom-planti-collections-{{ section.id }}"
+  class="bloom-collections-section"
+  data-section-id="{{ section.id }}"
+>
+  <div class="bloom-cols__container">
+
+    <!-- ================================================================
+         HEADER, SEARCH & SHOP ALL CTA
+         ================================================================ -->
+    <header class="bloom-cols__header bloom-cols-reveal">
+      {%- if section_st.show_breadcrumbs -%}
+        <nav class="bloom-cols__breadcrumbs" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{ col_title }}</span>
+        </nav>
+      {%- endif -%}
+
+      {%- if section_st.eyebrow != blank -%}
+        <span class="bloom-cols__eyebrow">{{ section_st.eyebrow }}</span>
+      {%- endif -%}
+
+      <h1 class="bloom-cols__heading">{{ col_title }}</h1>
+
+      {%- if col_subtitle != blank -%}
+        <p class="bloom-cols__subtitle">{{ col_subtitle }}</p>
+      {%- endif -%}
+
+      <div class="bloom-cols__toolbar">
+        {%- if section_st.enable_search -%}
+          <div class="bloom-cols__search-wrap">
+            <span class="bloom-cols__search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              class="bloom-cols__search-input"
+              placeholder="{{ section_st.search_placeholder | default: 'Search collections...' }}"
+              aria-label="Search collections"
+              data-cols-search
+            >
+          </div>
+        {%- endif -%}
+
+        {%- if section_st.shop_all_label != blank -%}
+          <a
+            href="{{ routes.all_products_collection_url | default: '/collections/all' }}"
+            class="bloom-cols__all-btn"
+          >
+            <span>{{ section_st.shop_all_label }}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </header>
+
+    <!-- ================================================================
+         COLLECTIONS GRID (Custom Blocks OR All Shopify Collections)
+         ================================================================ -->
+    <div class="bloom-cols__grid" data-cols-grid>
+      {%- assign card_count = 0 -%}
+
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b_st = block.settings
+            assign col = b_st.collection
+            assign c_title = b_st.custom_title | default: col.title | default: 'Botanical Collection'
+            assign c_url = col.url | default: b_st.custom_link | default: routes.all_products_collection_url
+            assign c_img = b_st.custom_image | default: col.featured_image | default: col.products.first.featured_image
+            assign c_desc = b_st.custom_description | default: col.description | strip_html
+            assign c_count = col.products_count
+            assign fb_idx = forloop.index0 | modulo: 12 | plus: 1
+            assign fb_name = 'bloom-trending-' | append: fb_idx | append: '.jpg'
+            assign card_count = card_count | plus: 1
+          -%}
+          <a
+            href="{{ c_url }}"
+            class="bloom-cols__card bloom-cols-reveal"
+            data-col-card
+            data-col-search="{{ c_title | downcase | escape }} {{ c_desc | downcase | escape }}"
+            style="--cols-delay: {{ forloop.index0 | modulo: 4 | times: 60 }}ms;"
+            {{ block.shopify_attributes }}
+          >
+            <div class="bloom-cols__media">
+              {%- if section_st.show_product_count and c_count != blank -%}
+                <span class="bloom-cols__count-pill">{{ c_count }} {% if c_count == 1 %}plant{% else %}plants{% endif %}</span>
+              {%- endif -%}
+              {%- if c_img != blank -%}
+                {{ c_img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', alt: c_title | escape }}
+              {%- else -%}
+                <img src="{{ fb_name | asset_url }}" alt="{{ c_title | escape }}" loading="lazy" width="700" height="875">
+              {%- endif -%}
+              <div class="bloom-cols__media-overlay" aria-hidden="true"></div>
+              <span class="bloom-cols__arrow-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2.5" y1="9.5" x2="9.5" y2="2.5"></line>
+                  <polyline points="4 2.5 9.5 2.5 9.5 8"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="bloom-cols__info">
+              <h2 class="bloom-cols__title">{{ c_title }}</h2>
+              {%- if section_st.show_description and c_desc != blank -%}
+                <p class="bloom-cols__desc">{{ c_desc }}</p>
+              {%- endif -%}
+              <span class="bloom-cols__explore">
+                <span>Explore collection</span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8"></line>
+                  <polyline points="9 4 13 8 9 12"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for col in collections -%}
+          {%- unless col.handle == 'frontpage' -%}
+            {%- if col.handle == 'all' and section_st.include_all_collection == false -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- liquid
+              assign card_count = card_count | plus: 1
+              assign c_img = col.featured_image | default: col.products.first.featured_image
+              assign c_desc = col.description | strip_html
+              assign fb_idx = card_count | minus: 1 | modulo: 12 | plus: 1
+              assign fb_name = 'bloom-trending-' | append: fb_idx | append: '.jpg'
+            -%}
+            <a
+              href="{{ col.url }}"
+              class="bloom-cols__card bloom-cols-reveal"
+              data-col-card
+              data-col-search="{{ col.title | downcase | escape }} {{ c_desc | downcase | escape }}"
+              style="--cols-delay: {{ card_count | minus: 1 | modulo: 4 | times: 60 }}ms;"
+            >
+              <div class="bloom-cols__media">
+                {%- if section_st.show_product_count -%}
+                  <span class="bloom-cols__count-pill">{{ col.products_count }} {% if col.products_count == 1 %}plant{% else %}plants{% endif %}</span>
+                {%- endif -%}
+                {%- if c_img != blank -%}
+                  {{ c_img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', alt: col.title | escape }}
+                {%- else -%}
+                  <img src="{{ fb_name | asset_url }}" alt="{{ col.title | escape }}" loading="lazy" width="700" height="875">
+                {%- endif -%}
+                <div class="bloom-cols__media-overlay" aria-hidden="true"></div>
+                <span class="bloom-cols__arrow-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="2.5" y1="9.5" x2="9.5" y2="2.5"></line>
+                    <polyline points="4 2.5 9.5 2.5 9.5 8"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="bloom-cols__info">
+                <h2 class="bloom-cols__title">{{ col.title }}</h2>
+                {%- if section_st.show_description and c_desc != blank -%}
+                  <p class="bloom-cols__desc">{{ c_desc }}</p>
+                {%- endif -%}
+                <span class="bloom-cols__explore">
+                  <span>Explore collection</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="8" x2="13" y2="8"></line>
+                    <polyline points="9 4 13 8 9 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="bloom-cols__empty" data-cols-empty>
+      <p>No collections match your search. Try another keyword or browse all plants.</p>
+    </div>
+
+    <!-- ================================================================
+         BOTTOM CONNECTED CALLOUT
+         ================================================================ -->
+    {%- if section_st.show_bottom_callout -%}
+      <div class="bloom-cols__callout bloom-cols-reveal" style="--cols-delay: 80ms;">
+        <div>
+          <h2 class="bloom-cols__callout-title">{{ section_st.callout_heading | default: 'Need help choosing the right plant?' }}</h2>
+          <p class="bloom-cols__callout-text">{{ section_st.callout_text | default: 'Read our plant care guides or explore every houseplant and planter across our full catalog.' }}</p>
+        </div>
+        <div class="bloom-cols__callout-actions">
+          <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="bloom-cols__all-btn">
+            <span>SHOP ALL PLANTS</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="{{ section_st.secondary_link | default: '/pages/faqs' }}" class="bloom-cols__btn-outline">
+            {{ section_st.secondary_label | default: 'READ PLANT FAQS' }}
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('bloom-planti-collections-{{ section.id }}');
+    if (!root) return;
+
+    // 1. Scroll-reveal cascade
+    const reveals = Array.from(root.querySelectorAll('.bloom-cols-reveal'));
+    const reduceMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-revealed'); });
+    } else {
+      const io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -25px 0px' }
+      );
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+
+    // 2. Live collection search filter
+    const searchInput = root.querySelector('[data-cols-search]');
+    const cards = Array.from(root.querySelectorAll('[data-col-card]'));
+    const emptyEl = root.querySelector('[data-cols-empty]');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        let vis = 0;
+        cards.forEach(function (card) {
+          const text = card.getAttribute('data-col-search') || '';
+          const match = !q || text.indexOf(q) !== -1;
+          card.classList.toggle('is-hidden', !match);
+          if (match) vis++;
+        });
+        if (emptyEl) {
+          emptyEl.style.display = vis === 0 ? 'block' : 'none';
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bloom Planti Collections",
+  "tag": "section",
+  "class": "section-bloom-planti-collections",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "CURATED SPACES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override (uses Page title if blank)",
+      "default": "Our Plant Collections"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Find the right greenery for every room, light level, and lifestyle—thoughtfully curated and paired with handcrafted planters."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable collection search bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search collections..."
+    },
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "Shop All button label",
+      "default": "VIEW ALL PLANTS"
+    },
+    {
+      "type": "header",
+      "content": "Grid & Cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_all_collection",
+      "label": "Include 'All' collection card",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card image aspect ratio",
+      "default": "4/5",
+      "options": [
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
+        { "value": "4/3", "label": "Landscape (4:3)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show plant count badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bottom Callout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_callout",
+      "label": "Show bottom callout strip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "callout_heading",
+      "label": "Callout heading",
+      "default": "Need help choosing the right plant?"
+    },
+    {
+      "type": "text",
+      "id": "callout_text",
+      "label": "Callout description",
+      "default": "Read our plant care guides or explore every houseplant and planter across our full catalog."
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "READ PLANT FAQS"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Page background",
+      "default": "#FAF9F0"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card surface background",
+      "default": "#ECECE4"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Primary forest green",
+      "default": "#234332"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text color",
+      "default": "#364F40"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 1100,
+      "max": 1600,
+      "step": 20,
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop padding top (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop padding bottom (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile padding top (px)",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile padding bottom (px)",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Custom Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom cover image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "text",
+          "id": "custom_description",
+          "label": "Custom short description (optional)"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Fallback link (if collection unselected)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bloom Planti Collections"
+    }
+  ]
+}
+{% endschema %}
