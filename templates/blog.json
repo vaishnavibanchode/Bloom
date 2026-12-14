@@ -12,7 +12,7 @@
     "main": {
       "type": "bloom-planti-blog",
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "eyebrow": "BOTANICAL JOURNAL",
         "heading": "",
         "subtitle": "Thoughtful guides on indoor plant care, natural living, and bringing lasting greenery into every corner of your home.",
