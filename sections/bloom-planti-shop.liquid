@@ -1,0 +1,458 @@
+{{ 'collection-page.css' | asset_url | stylesheet_tag }}
+{{ 'bloom-collection-planti.css' | asset_url | stylesheet_tag }}
+{{ 'bloom-planti-shop.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign section_st     = section.settings
+  if section_st.collection != blank
+    assign target_col   = section_st.collection
+  else
+    assign target_col   = collections['all']
+  endif
+  assign shop_title     = section_st.heading | default: page.title | default: 'Shop All Plants'
+  assign shop_subtitle  = section_st.subtitle
+  assign items_to_show  = section_st.items_to_show | default: 20
+  assign products_col   = section_st.items_per_row | default: 5
+  assign mobile_cols    = section_st.items_per_row_mobile | default: '2'
+  assign col_gap        = section_st.column_gap | default: 20
+  assign promo_pos      = section_st.promotion_position | default: 4 | plus: 0
+  assign promo_heading  = section_st.promotion_heading | default: 'Bring nature home'
+  assign promo_subtitle = section_st.promotion_subtitle | default: 'Fresh greenery to brighten every corner of your space'
+  assign promo_btn      = section_st.promotion_button_label | default: 'SHOP NOW'
+  assign promo_href     = section_st.promotion_link | default: routes.all_products_collection_url | default: '/collections/all'
+  assign scroll_anim    = settings.scroll_animation
+-%}
+
+<div class="bloom-shop-page" id="bloom-planti-shop-{{ section.id }}">
+  <!-- Header -->
+  <div
+    class="bloom-shop-header"
+    style="--bs-pt: {{ section_st.padding_top | default: 48 }}px; --bs-pb: {{ section_st.padding_bottom | default: 22 }}px;"
+  >
+    <div class="bloom-shop-header__inner">
+      {%- if section_st.show_breadcrumbs -%}
+        <nav class="bloom-shop-header__breadcrumbs" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{ shop_title }}</span>
+        </nav>
+      {%- endif -%}
+
+      <h1 class="bloom-shop-header__title">{{ shop_title }}</h1>
+
+      {%- if shop_subtitle != blank -%}
+        <p class="bloom-shop-header__subtitle">{{ shop_subtitle }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Main 5-Column Planti Product Grid -->
+  <section
+    class="section pt-min pb-min sec__collection-main bloom-collection-planti {{ scroll_anim }} bls-image-js"
+    data-section-id="{{ section.id }}"
+  >
+    <div class="fluid_container">
+      <!-- Collection Pills + Sort Toolbar -->
+      <div class="bloom-shop-toolbar">
+        {%- if section_st.show_collection_pills -%}
+          <nav class="bloom-shop-pills" aria-label="Collections">
+            <a href="{{ page.url | default: '/pages/shop' }}" class="bloom-shop-pill is-active">
+              {{ section_st.all_label | default: 'All Plants' }}
+            </a>
+            {%- assign pill_count = 0 -%}
+            {%- for col in collections -%}
+              {%- if col.handle != 'all' and col.handle != 'frontpage' and col.products_count > 0 -%}
+                {%- assign pill_count = pill_count | plus: 1 -%}
+                {%- if pill_count <= 6 -%}
+                  <a href="{{ col.url }}" class="bloom-shop-pill">{{ col.title }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+
+        <div class="bloom-shop-controls">
+          {%- if target_col != blank -%}
+            <span class="bloom-shop-count">
+              {{ target_col.all_products_count }} {% if target_col.all_products_count == 1 %}product{% else %}products{% endif %}
+            </span>
+          {%- endif -%}
+
+          {%- if section_st.enable_sorting -%}
+            <div class="bloom-shop-sort-wrap">
+              <label for="bloom-shop-sort-{{ section.id }}" class="bloom-contact__sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Sort products</label>
+              <select
+                id="bloom-shop-sort-{{ section.id }}"
+                class="bloom-shop-sort"
+                data-shop-sort
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="title-asc">Alphabetically: A–Z</option>
+                <option value="title-desc">Alphabetically: Z–A</option>
+              </select>
+              <span class="bloom-shop-sort-arrow" aria-hidden="true">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if target_col != blank and target_col.products.size > 0 -%}
+        {%- paginate target_col.products by items_to_show -%}
+          {%- liquid
+            assign cp = paginate.current_page | minus: 1
+            assign midnum = items_to_show | times: cp
+            assign promo_rendered = false
+            assign show_promo = false
+            if section_st.enable_promotion_banner and paginate.current_page == 1
+              assign show_promo = true
+            endif
+          -%}
+
+          {%- capture promo_card_html -%}
+            <motion-element
+              data-motion="fade-up-lg"
+              hold
+              class="grid__item promotion bloom-cp-promo-item block"
+            >
+              <div class="bloom-cp-promo-card">
+                <div class="bloom-cp-promo-media">
+                  {%- if section_st.promotion_image != blank -%}
+                    {%- assign image_alt = section_st.promotion_image.alt | default: promo_heading -%}
+                    {% render 'responsive-image',
+                      type: 'other',
+                      image: section_st.promotion_image,
+                      image_alt: image_alt,
+                      container: 'fluid_container',
+                      colunm: 2,
+                      colunm_mobile: 1,
+                      padding: col_gap
+                    %}
+                  {%- else -%}
+                    <img
+                      src="{{ 'bloom-paired-lifestyle-3.jpg' | asset_url }}"
+                      alt="{{ promo_heading | escape }}"
+                      loading="lazy"
+                      width="960"
+                      height="720"
+                    >
+                  {%- endif -%}
+                </div>
+                <div class="bloom-cp-promo-overlay" aria-hidden="true"></div>
+                <div class="bloom-cp-promo-content">
+                  {%- if promo_heading != blank -%}
+                    <h2 class="bloom-cp-promo-heading">{{ promo_heading }}</h2>
+                  {%- endif -%}
+                  {%- if promo_subtitle != blank -%}
+                    <p class="bloom-cp-promo-subtitle">{{ promo_subtitle }}</p>
+                  {%- endif -%}
+                  {%- if promo_btn != blank -%}
+                    <a href="{{ promo_href }}" class="bloom-cp-promo-btn">{{ promo_btn }}</a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </motion-element>
+          {%- endcapture -%}
+
+          <div class="product-grid-container relative">
+            <div
+              id="product-grid"
+              data-id="{{ section.id }}"
+              class="grid grid-cols row-gap-custom product-grid grid-columns-{{ products_col }} gap container-products-switch"
+              style="--row-gap: 3rem; --col-desktop: {{ products_col }}; --col-tablet: 3; --col-desktop-small: 3; --col-number: {{ mobile_cols }}; --col-gap: 15px; --col-gap-desktop: {{ col_gap }}px;"
+              data-view-mode="{{ products_col }}"
+            >
+              {%- for product in target_col.products -%}
+                {%- assign index = forloop.index0 | plus: 1 | plus: midnum -%}
+                {%- if show_promo and promo_rendered == false and promo_pos == index -%}
+                  {{ promo_card_html }}
+                  {%- assign promo_rendered = true -%}
+                {%- endif -%}
+                <div
+                  class="grid__item bloom-shop-product-item"
+                  data-featured-index="{{ forloop.index0 }}"
+                  data-price="{{ product.price | default: 0 }}"
+                  data-title="{{ product.title | downcase | escape }}"
+                >
+                  {% render 'product-item',
+                    scroll_animation: scroll_anim,
+                    card_product: product,
+                    section_id: section.id,
+                    template_enable_action: true,
+                    template_enable_price: true,
+                    template_enable_product_vendor: true,
+                    template_enable_rate: true,
+                    template_enable_add_cart: true,
+                    template_enable_color_swatches: true,
+                    template_enable_product_badges: true,
+                    template_enable_product_short_description: true,
+                    planti_collection_card: true,
+                    type: 'grid',
+                    type_collections: 'true',
+                    indexFor: forloop.index,
+                    container: 'fluid_container',
+                    colunm: products_col,
+                    colunm_mobile: mobile_cols,
+                    padding: col_gap,
+                    collection_product: true
+                  %}
+                </div>
+              {%- endfor -%}
+
+              {%- if show_promo and promo_rendered == false -%}
+                {{ promo_card_html }}
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            <nav class="bloom-shop-pagination" aria-label="Shop pagination">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="bloom-shop-page-btn">&larr; Prev</a>
+              {%- endif -%}
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" class="bloom-shop-page-btn">{{ part.title }}</a>
+                {%- else -%}
+                  <span class="bloom-shop-page-btn{% if part.title == paginate.current_page %} is-current{% endif %}">{{ part.title }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="bloom-shop-page-btn">Next &rarr;</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="bloom-shop-empty">
+          <p>No products are available yet. Add products in your Shopify Admin to display them here.</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById('bloom-planti-shop-{{ section.id }}');
+    if (!root) return;
+    const sortSelect = root.querySelector('[data-shop-sort]');
+    const grid = root.querySelector('#product-grid');
+    if (!sortSelect || !grid) return;
+
+    sortSelect.addEventListener('change', function () {
+      const mode = this.value;
+      const promo = grid.querySelector('.bloom-cp-promo-item');
+      const items = Array.from(grid.querySelectorAll('.bloom-shop-product-item'));
+
+      items.sort(function (a, b) {
+        if (mode === 'price-asc') {
+          return Number(a.dataset.price || 0) - Number(b.dataset.price || 0);
+        }
+        if (mode === 'price-desc') {
+          return Number(b.dataset.price || 0) - Number(a.dataset.price || 0);
+        }
+        if (mode === 'title-asc') {
+          return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+        }
+        if (mode === 'title-desc') {
+          return (b.dataset.title || '').localeCompare(a.dataset.title || '');
+        }
+        return Number(a.dataset.featuredIndex || 0) - Number(b.dataset.featuredIndex || 0);
+      });
+
+      const promoPos = {{ promo_pos | default: 4 }};
+      const frag = document.createDocumentFragment();
+      let insertedPromo = false;
+
+      items.forEach(function (item, idx) {
+        if (promo && !insertedPromo && idx + 1 === promoPos) {
+          frag.appendChild(promo);
+          insertedPromo = true;
+        }
+        frag.appendChild(item);
+      });
+
+      if (promo && !insertedPromo) {
+        frag.appendChild(promo);
+      }
+
+      grid.appendChild(frag);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bloom Planti Shop All",
+  "tag": "section",
+  "class": "section-bloom-planti-shop",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Source"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override (uses Page title if blank)",
+      "default": "Shop All Plants"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Explore our complete collection of healthy indoor plants and handcrafted ceramic & terracotta planters."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (leave blank to show ALL store products)"
+    },
+    {
+      "type": "header",
+      "content": "Toolbar & Grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_pills",
+      "label": "Show collection filter pills",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All products pill label",
+      "default": "All Plants"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting dropdown",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "items_to_show",
+      "label": "Products per page",
+      "min": 5,
+      "max": 48,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "items_per_row",
+      "label": "Columns on desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "items_per_row_mobile",
+      "label": "Columns on mobile",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap (px)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Editorial Promo Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promotion_banner",
+      "label": "Enable 2-column editorial promo card",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "promotion_image",
+      "label": "Promo card image"
+    },
+    {
+      "type": "text",
+      "id": "promotion_heading",
+      "label": "Promo heading",
+      "default": "Bring nature home"
+    },
+    {
+      "type": "text",
+      "id": "promotion_subtitle",
+      "label": "Promo subtitle",
+      "default": "Fresh greenery to brighten every corner of your space"
+    },
+    {
+      "type": "text",
+      "id": "promotion_button_label",
+      "label": "Promo button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "promotion_link",
+      "label": "Promo button link"
+    },
+    {
+      "type": "range",
+      "id": "promotion_position",
+      "label": "Promo card position in grid",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Header padding top (px)",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Header padding bottom (px)",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "default": 22
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bloom Planti Shop All"
+    }
+  ]
+}
+{% endschema %}

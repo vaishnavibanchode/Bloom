@@ -1,0 +1,256 @@
+/* ==========================================================================
+   BLOOM: Planti Shop All Products Page
+   Extends bloom-collection-planti.css for /pages/shop (templates/page.shop.json)
+   ========================================================================== */
+
+.bloom-shop-page,
+.bloom-shop-page .sec__collection-main,
+body.list-collections,
+body.list-collections #MainContent,
+body.list-collections .sec__collections-list {
+  background-color: #FAF9F0 !important;
+}
+
+body.list-collections .sec__collections-list .collection-item__media--ratio,
+body.list-collections .sec__collections-list .collection-item .rounded {
+  border-radius: 14px;
+}
+
+body.list-collections .sec__collections-list .collection-item__name {
+  font-family: "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: #234332;
+}
+
+.bloom-shop-header {
+  background-color: #FAF9F0;
+  color: #234332;
+  padding: var(--bs-pt, 52px) 30px var(--bs-pb, 22px);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.bloom-shop-header__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.bloom-shop-header__breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 13px;
+  color: #5C6B5E;
+  margin-bottom: 12px;
+}
+
+.bloom-shop-header__breadcrumbs a {
+  color: #5C6B5E;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bloom-shop-header__breadcrumbs a:hover {
+  color: #234332;
+}
+
+.bloom-shop-header__title {
+  font-family: "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #234332;
+  margin: 0 0 10px 0;
+}
+
+.bloom-shop-header__subtitle {
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A5D50;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Shop Toolbar: Collection Pills, Product Count, Sort Select
+   -------------------------------------------------------------------------- */
+.bloom-shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(35, 67, 50, 0.1);
+}
+
+.bloom-shop-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bloom-shop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1px solid #DFDDD1;
+  color: #234332;
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+}
+
+.bloom-shop-pill:hover {
+  background-color: rgba(35, 67, 50, 0.06);
+  border-color: rgba(35, 67, 50, 0.28);
+}
+
+.bloom-shop-pill.is-active {
+  background-color: #234332;
+  border-color: #234332;
+  color: #FFFFFF;
+}
+
+.bloom-shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.bloom-shop-count {
+  font-size: 13.5px;
+  color: #5C6B5E;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bloom-shop-sort-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bloom-shop-sort {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #FFFFFF;
+  border: 1px solid #DFDDD1;
+  border-radius: 9999px;
+  color: #234332;
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 36px 8px 18px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+  transition: border-color 0.2s ease;
+}
+
+.bloom-shop-sort:hover,
+.bloom-shop-sort:focus {
+  border-color: #234332;
+}
+
+.bloom-shop-sort-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #234332;
+  display: flex;
+  align-items: center;
+}
+
+/* Pagination */
+.bloom-shop-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.bloom-shop-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1px solid #DFDDD1;
+  color: #234332;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.bloom-shop-page-btn:hover {
+  border-color: #234332;
+}
+
+.bloom-shop-page-btn.is-current {
+  background-color: #234332;
+  border-color: #234332;
+  color: #FFFFFF;
+}
+
+.bloom-shop-empty {
+  text-align: center;
+  padding: 56px 24px;
+  background-color: #ECECE4;
+  border-radius: 20px;
+  color: #364F40;
+  font-size: 15px;
+}
+
+@media (max-width: 767px) {
+  .bloom-shop-header {
+    padding: 36px 16px 18px;
+  }
+
+  .bloom-shop-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .bloom-shop-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bloom-shop-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bloom-shop-controls {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
