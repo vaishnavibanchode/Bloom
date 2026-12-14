@@ -118,6 +118,10 @@
         "promotion_button_label": "SHOP NOW",
         "promotion_link": "shopify://collections/all",
         "promotion_postion": 4,
+        "show_collections_bar": true,
+        "all_collections_label": "All Plants",
+        "show_collections_showcase": true,
+        "collections_showcase_heading": "Explore More Collections",
         "items_per_row_mobile": "2",
         "padding_top": 0,
         "padding_bottom": 0

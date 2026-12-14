@@ -6,19 +6,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 .bloom-contact-section {
-  --bc-bg:           #FAF9F0;
-  --bc-card-bg:      #ECECE4;
-  --bc-icon-bg:      #ECECE4;
-  --bc-input-bg:     #FFFFFF;
-  --bc-forest:       #234332;
+  --bc-bg: #FAF9F0;
+  --bc-card-bg: #ECECE4;
+  --bc-icon-bg: #ECECE4;
+  --bc-input-bg: #FFFFFF;
+  --bc-forest: #234332;
   --bc-forest-hover: #183024;
-  --bc-text:         #364F40;
-  --bc-muted:        #6D7B70;
-  --bc-serif:        "Instrument Serif", var(--font-heading-family), Georgia, serif;
-  --bc-sans:         "Plus Jakarta Sans", var(--font-body-family), -apple-system, BlinkMacSystemFont, sans-serif;
-  --bc-max-width:    1360px;
-  --bc-pt:           84px;
-  --bc-pb:           96px;
+  --bc-text: #364F40;
+  --bc-muted: #6D7B70;
+  --bc-serif: "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  --bc-sans: "Plus Jakarta Sans", var(--font-body-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  --bc-max-width: 1360px;
+  --bc-pt: 84px;
+  --bc-pb: 96px;
 
   width: 100%;
   background-color: var(--bc-bg);
@@ -420,7 +420,8 @@ a.bloom-contact__item-value:hover {
   .bloom-contact__input,
   .bloom-contact__select,
   .bloom-contact__textarea {
-    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    font-size: 16px;
+    /* Prevents iOS Safari auto-zoom */
   }
 
   .bloom-contact__input,

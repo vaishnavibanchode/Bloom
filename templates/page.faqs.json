@@ -1,229 +1,147 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "page-heading": {
-      "type": "page-heading",
-      "blocks": {
-        "breadcrumb_kg6gTP": {
-          "type": "breadcrumb",
-          "settings": {
-          }
-        },
-        "heading_fmyy8C": {
-          "type": "heading",
-          "settings": {
-            "page_title": "Help Center",
-            "header_size": "default"
-          }
-        },
-        "description_TfxHmk": {
-          "type": "description",
-          "settings": {
-            "description": "<p>Please use the below form. You can also call customer service on +1 (973) 435-3638.<\/p>"
-          }
-        }
-      },
-      "block_order": [
-        "breadcrumb_kg6gTP",
-        "heading_fmyy8C",
-        "description_TfxHmk"
-      ],
-      "settings": {
-        "section_width": "stretch_width",
-        "color_scheme": "",
-        "alignment": "center",
-        "overlay_opacity": 0,
-        "height": "adapt",
-        "padding_top": 40,
-        "padding_bottom": 0
-      }
-    },
     "main": {
-      "type": "page-faqs",
+      "type": "bloom-planti-faqs",
       "blocks": {
-        "title_fipewL": {
+        "cat_care": {
           "type": "title",
           "settings": {
-            "title": "Shopping Information"
+            "title": "Plant Care & Lighting"
           }
         },
-        "faq_ThHtgk": {
+        "faq_care_1": {
           "type": "faq",
           "settings": {
-            "question": "Pellentesque habitant morbi tristique senectus et netus?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How often should I water my indoor plants?",
+            "answer": "<p>Instead of watering on a rigid calendar schedule, use the finger test: push your finger 1 to 2 inches into the potting mix. If it feels dry, water evenly until excess moisture drains from the bottom holes. Most indoor foliage plants prefer watering every 7–10 days depending on indoor humidity and sunlight.</p>"
           }
         },
-        "faq_Gicg7X": {
+        "faq_care_2": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>The perfect way to enjoy brewing tea on low hanging fruit to identify. Duis autem vel eum iriure dolor in hendrerit vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis. For me, the most important part of improving at photography has been sharing it. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<\/p>"
+            "question": "What does 'bright indirect light' mean for my room?",
+            "answer": "<p>Bright indirect light means placing your plant near an east- or north-facing window, or a few feet back from a sunlit window filtered by sheer curtains. Direct harsh afternoon sun can scorch leaves, while rooms with good natural daylight keep foliage lush and vibrant.</p>"
           }
         },
-        "faq_836jPJ": {
+        "faq_care_3": {
           "type": "faq",
           "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "Which plants are best for low-light rooms or beginners?",
+            "answer": "<p>Snake plants, ZZ plants, Jade pothos, and Aglaonema thrive in softer ambient light and forgive occasional missed waterings. You can browse our easy-care and low-light collections directly from the Shop page.</p>"
           }
         },
-        "faq_ia7ibM": {
+        "faq_care_4": {
           "type": "faq",
           "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "Are your terracotta and ceramic planters ready for planting?",
+            "answer": "<p>Yes! Every Bloom ceramic and terracotta planter includes carefully proportioned drainage support to keep roots aerated and prevent overwatering. Paired plant sets come pre-matched so pot diameter fits the nursery root ball cleanly.</p>"
           }
         },
-        "title_gbHw88": {
+        "cat_shipping": {
           "type": "title",
           "settings": {
-            "title": "Payment Information"
+            "title": "Shipping & Safe Packaging"
           }
         },
-        "faq_fFdf33": {
+        "faq_ship_1": {
           "type": "faq",
           "settings": {
-            "question": "Pellentesque habitant morbi tristique senectus et netus?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How are live plants packaged so they arrive healthy?",
+            "answer": "<p>Every plant is watered before dispatch, secured in breathable kraft soil wraps, and cushioned inside custom ventilated corrugated boxes designed to prevent shifting or leaf bruising during transit.</p>"
           }
         },
-        "faq_7zgeNX": {
+        "faq_ship_2": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "How long does delivery take across India?",
+            "answer": "<p>Orders are hand-inspected and packed at our nursery within 24–48 hours. Standard botanical delivery takes 2–5 business days depending on your pin code, with real-time tracking shared as soon as your plant ships.</p>"
           }
         },
-        "faq_9x46hk": {
+        "faq_ship_3": {
           "type": "faq",
           "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "What should I do right after unboxing my plant?",
+            "answer": "<p>Unbox promptly, place your plant in a bright, shaded spot away from harsh direct sun for the first 2–3 days so it can acclimate, and check soil moisture before watering. Let us know if you need personalized care tips!</p>"
           }
         },
-        "faq_3CHFF7": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "title_bqPdEf": {
+        "cat_orders": {
           "type": "title",
           "settings": {
-            "title": "Order & Returns"
+            "title": "Orders, Payments & Guarantee"
           }
         },
-        "faq_Yk6NFT": {
+        "faq_ord_1": {
           "type": "faq",
           "settings": {
-            "question": "Pellentesque habitant morbi tristique senectus et netus?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "What if my plant or ceramic pot arrives damaged?",
+            "answer": "<p>Every order is covered by our 30-Day Plant Happiness Guarantee. If a plant arrives stressed or a planter is chipped in transit, share a quick photo within 48 hours via our Contact page and we will arrange a free replacement or store credit right away.</p>"
           }
         },
-        "faq_4M7pba": {
+        "faq_ord_2": {
           "type": "faq",
           "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>We accept UPI, Credit & Debit Cards, NetBanking, and major digital wallets via encrypted Shopify Checkout in INR (₹).</p>"
           }
         },
-        "faq_kAVH4d": {
+        "faq_ord_3": {
           "type": "faq",
           "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_YnHLzc": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "title_WyfxtT": {
-          "type": "title",
-          "settings": {
-            "title": "Ordering from Umino"
-          }
-        },
-        "faq_ihTetD": {
-          "type": "faq",
-          "settings": {
-            "question": "Pellentesque habitant morbi tristique senectus et netus?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_efgqCe": {
-          "type": "faq",
-          "settings": {
-            "question": "How much is shipping and how long will it take?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_L3TytR": {
-          "type": "faq",
-          "settings": {
-            "question": "How long will it take to get my package?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
-          }
-        },
-        "faq_YHU93w": {
-          "type": "faq",
-          "settings": {
-            "question": "Branding is simply a more efficient way to sell things?",
-            "answer": "<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.<\/p>"
+            "question": "Do you offer gifting or bulk corporate plant orders?",
+            "answer": "<p>Yes! We curate plant gift sets with handwritten care cards and custom office greenery packages. Reach out through our Contact page and choose 'Wholesale & Gifting' in the subject dropdown.</p>"
           }
         }
       },
       "block_order": [
-        "title_fipewL",
-        "faq_ThHtgk",
-        "faq_Gicg7X",
-        "faq_836jPJ",
-        "faq_ia7ibM",
-        "title_gbHw88",
-        "faq_fFdf33",
-        "faq_7zgeNX",
-        "faq_9x46hk",
-        "faq_3CHFF7",
-        "title_bqPdEf",
-        "faq_Yk6NFT",
-        "faq_4M7pba",
-        "faq_kAVH4d",
-        "faq_YnHLzc",
-        "title_WyfxtT",
-        "faq_ihTetD",
-        "faq_efgqCe",
-        "faq_L3TytR",
-        "faq_YHU93w"
+        "cat_care",
+        "faq_care_1",
+        "faq_care_2",
+        "faq_care_3",
+        "faq_care_4",
+        "cat_shipping",
+        "faq_ship_1",
+        "faq_ship_2",
+        "faq_ship_3",
+        "cat_orders",
+        "faq_ord_1",
+        "faq_ord_2",
+        "faq_ord_3"
       ],
       "settings": {
-        "heading": "Contact Us",
-        "description": "<p>If you have an issue or question that requires immediate assistance, you can click the button below to chat live with a Customer Service representative.<\/p><p>Please allow 3 - 5 business days from the time your package arrives back to us for a refund to be issued. <\/p>",
-        "first_button_label": "Contact Us",
-        "first_button_link": "shopify:\/\/pages\/contact",
-        "first_button_type": "outline",
-        "second_button_label": "About us",
-        "second_button_link": "shopify:\/\/pages\/about",
-        "second_button_type": "primary",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "show_breadcrumbs": true,
+        "eyebrow": "PLANT CARE & SUPPORT",
+        "heading": "Frequently Asked Questions",
+        "subtitle": "Everything you need to know about indoor plant care, safe botanical delivery, potting, and orders.",
+        "enable_search": true,
+        "search_placeholder": "Search questions (e.g. watering, shipping, sunlight)...",
+        "sidebar_heading": "Still have questions?",
+        "sidebar_description": "<p>Our plant specialists are happy to help with room lighting advice, planter sizing, or tracking your live-plant delivery.</p>",
+        "first_button_label": "CONTACT US",
+        "first_button_link": "shopify://pages/contact",
+        "second_button_label": "SHOP ALL PLANTS",
+        "second_button_link": "shopify://collections/all",
+        "background_color": "#FAF9F0",
+        "card_background_color": "#ECECE4",
+        "accent_color": "#234332",
+        "text_color": "#364F40",
+        "container_max_width": 1360,
+        "padding_top": 64,
+        "padding_bottom": 96,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 56
       }
     }
   },
   "order": [
-    "page-heading",
     "main"
   ]
 }

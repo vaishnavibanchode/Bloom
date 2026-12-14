@@ -1,0 +1,609 @@
+/* ==========================================================================
+   BLOOM: Planti-Inspired FAQ Page ("Frequently Asked Questions")
+   Includes smooth accordion transitions, sticky support card, live search,
+   category filter pills, and staggered scroll-reveal animations.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+.bloom-faq-section {
+  --bfq-bg:           #FAF9F0;
+  --bfq-card-bg:      #ECECE4;
+  --bfq-surface:      #FFFFFF;
+  --bfq-forest:       #234332;
+  --bfq-forest-hover: #183024;
+  --bfq-moss:         #386D50;
+  --bfq-text:         #364F40;
+  --bfq-muted:        #6D7B70;
+  --bfq-border:       rgba(35, 67, 50, 0.12);
+  --bfq-serif:        "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  --bfq-sans:         "Plus Jakarta Sans", var(--font-body-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  --bfq-max-width:    1360px;
+  --bfq-pt:           64px;
+  --bfq-pb:           96px;
+
+  width: 100%;
+  background-color: var(--bfq-bg);
+  color: var(--bfq-forest);
+  font-family: var(--bfq-sans);
+  padding: var(--bfq-pt) 32px var(--bfq-pb);
+  box-sizing: border-box;
+}
+
+.bloom-faq__container {
+  max-width: var(--bfq-max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Search + Category Pills
+   -------------------------------------------------------------------------- */
+.bloom-faq__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+}
+
+.bloom-faq__breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--bfq-muted);
+  margin-bottom: 14px;
+}
+
+.bloom-faq__breadcrumbs a {
+  color: var(--bfq-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bloom-faq__breadcrumbs a:hover {
+  color: var(--bfq-forest);
+}
+
+.bloom-faq__eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bfq-muted);
+  margin-bottom: 10px;
+}
+
+.bloom-faq__heading {
+  font-family: var(--bfq-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 4.4vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--bfq-forest);
+  margin: 0 0 14px 0;
+}
+
+.bloom-faq__subtitle {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--bfq-text);
+  margin: 0 0 26px 0;
+}
+
+.bloom-faq__search-wrap {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto 22px;
+}
+
+.bloom-faq__search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bfq-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.bloom-faq__search-input {
+  width: 100%;
+  height: 50px;
+  border-radius: 9999px;
+  border: 1px solid #DFDDD1;
+  background-color: var(--bfq-surface);
+  color: var(--bfq-forest);
+  font-family: var(--bfq-sans);
+  font-size: 14.5px;
+  padding: 0 46px 0 48px;
+  outline: none;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(35, 67, 50, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bloom-faq__search-input::placeholder {
+  color: var(--bfq-muted);
+}
+
+.bloom-faq__search-input:focus {
+  border-color: var(--bfq-forest);
+  box-shadow: 0 6px 20px rgba(35, 67, 50, 0.1);
+}
+
+.bloom-faq__search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bfq-card-bg);
+  color: var(--bfq-forest);
+  font-size: 14px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bloom-faq__search-clear.is-visible {
+  display: inline-flex;
+}
+
+.bloom-faq__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bloom-faq__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  background-color: var(--bfq-surface);
+  border: 1px solid #DFDDD1;
+  color: var(--bfq-forest);
+  font-family: var(--bfq-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+}
+
+.bloom-faq__tab:hover {
+  background-color: rgba(35, 67, 50, 0.06);
+  transform: translateY(-1px);
+}
+
+.bloom-faq__tab.is-active {
+  background-color: var(--bfq-forest);
+  border-color: var(--bfq-forest);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Main Split Layout
+   -------------------------------------------------------------------------- */
+.bloom-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  gap: 48px 56px;
+  align-items: start;
+}
+
+/* Left Sticky Help Card */
+.bloom-faq__sidebar {
+  position: sticky;
+  top: 32px;
+}
+
+.bloom-faq__help-card {
+  background-color: var(--bfq-card-bg);
+  border-radius: 24px;
+  padding: 36px 32px;
+  text-align: left;
+}
+
+.bloom-faq__help-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background-color: #DCDAD0;
+}
+
+.bloom-faq__help-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-faq__help-card:hover .bloom-faq__help-media img {
+  transform: scale(1.04);
+}
+
+.bloom-faq__help-title {
+  font-family: var(--bfq-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 36px);
+  line-height: 1.12;
+  color: var(--bfq-forest);
+  margin: 0 0 12px 0;
+}
+
+.bloom-faq__help-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--bfq-text);
+  margin: 0 0 22px 0;
+}
+
+.bloom-faq__perks {
+  list-style: none;
+  margin: 0 0 26px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bloom-faq__perk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bfq-forest);
+}
+
+.bloom-faq__perk-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bfq-bg);
+  color: var(--bfq-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bloom-faq__help-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bloom-faq__btn-primary {
+  width: 100%;
+  height: 50px;
+  border-radius: 9999px;
+  background-color: var(--bfq-forest);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.bloom-faq__btn-primary:hover {
+  background-color: var(--bfq-forest-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.bloom-faq__btn-arrow {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--bfq-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease;
+}
+
+.bloom-faq__btn-primary:hover .bloom-faq__btn-arrow {
+  transform: translate(1.5px, -1.5px);
+}
+
+.bloom-faq__btn-outline {
+  width: 100%;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--bfq-forest);
+  background: transparent;
+  color: var(--bfq-forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.bloom-faq__btn-outline:hover {
+  background-color: var(--bfq-forest);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column — Category Headings & Animated Accordion Items
+   -------------------------------------------------------------------------- */
+.bloom-faq__list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.bloom-faq__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bloom-faq__group.is-hidden {
+  display: none;
+}
+
+.bloom-faq__group-title {
+  font-family: var(--bfq-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.15;
+  color: var(--bfq-forest);
+  margin: 0 0 6px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bfq-border);
+}
+
+.bloom-faq__item {
+  background-color: var(--bfq-surface);
+  border: 1px solid rgba(35, 67, 50, 0.09);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.bloom-faq__item.is-hidden {
+  display: none;
+}
+
+.bloom-faq__item:hover {
+  border-color: rgba(35, 67, 50, 0.22);
+}
+
+.bloom-faq__item.is-open {
+  border-color: rgba(35, 67, 50, 0.25);
+  box-shadow: 0 10px 26px rgba(35, 67, 50, 0.06);
+}
+
+.bloom-faq__trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--bfq-forest);
+  font-family: var(--bfq-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bloom-faq__trigger:focus-visible {
+  outline: 2px solid var(--bfq-forest);
+  outline-offset: -2px;
+}
+
+.bloom-faq__plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bfq-bg);
+  color: var(--bfq-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-faq__plus::before,
+.bloom-faq__plus::after {
+  content: '';
+  position: absolute;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.bloom-faq__plus::before {
+  width: 12px;
+  height: 1.8px;
+}
+
+.bloom-faq__plus::after {
+  width: 1.8px;
+  height: 12px;
+}
+
+.bloom-faq__item.is-open .bloom-faq__plus {
+  background-color: var(--bfq-forest);
+  color: #FFFFFF;
+}
+
+.bloom-faq__item.is-open .bloom-faq__plus::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+/* Smooth GPU-accelerated Accordion Reveal */
+.bloom-faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-faq__item.is-open .bloom-faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.bloom-faq__panel-inner {
+  overflow: hidden;
+}
+
+.bloom-faq__answer {
+  padding: 0 24px 22px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--bfq-text);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.bloom-faq__item.is-open .bloom-faq__answer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bloom-faq__answer p:first-child {
+  margin-top: 0;
+}
+
+.bloom-faq__answer p:last-child {
+  margin-bottom: 0;
+}
+
+.bloom-faq__empty {
+  display: none;
+  text-align: center;
+  padding: 44px 24px;
+  background-color: var(--bfq-card-bg);
+  border-radius: 20px;
+  color: var(--bfq-text);
+}
+
+/* --------------------------------------------------------------------------
+   Staggered Scroll Reveal Animations
+   -------------------------------------------------------------------------- */
+.bloom-faq-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.bloom-faq-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-faq-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bloom-faq__panel,
+  .bloom-faq__answer {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Tablet & Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .bloom-faq-section {
+    padding: 52px 24px 72px;
+  }
+
+  .bloom-faq__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .bloom-faq__sidebar {
+    position: static;
+    order: 2;
+  }
+
+  .bloom-faq__list-col {
+    order: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .bloom-faq-section {
+    padding: var(--bfq-pt-mb, 40px) 16px var(--bfq-pb-mb, 56px);
+  }
+
+  .bloom-faq__search-input {
+    font-size: 16px;
+    height: 46px;
+  }
+
+  .bloom-faq__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .bloom-faq__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bloom-faq__tab {
+    white-space: nowrap;
+  }
+
+  .bloom-faq__trigger {
+    padding: 16px 18px;
+    font-size: 14.5px;
+  }
+
+  .bloom-faq__answer {
+    padding: 0 18px 18px;
+    font-size: 14px;
+  }
+
+  .bloom-faq__help-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+}

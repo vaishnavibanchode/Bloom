@@ -1,5 +1,6 @@
 {{ 'collection-page.css' | asset_url | stylesheet_tag }}
 {{ 'bloom-collection-planti.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bloom-collection-planti.js' | asset_url }}" defer="defer"></script>
 {% # theme-check-disable ContentForHeaderModification %}
 {%- capture content_for_query_string -%}
   {{ content_for_header }}
@@ -97,6 +98,49 @@
               collection_url: collection.url
             -%}
           {% endif %}
+          {%- if section_st.show_collections_bar != false -%}
+            <nav class="bloom-collection-switcher" aria-label="Browse collections">
+              <div class="bloom-collection-switcher__track">
+                <a
+                  href="{{ routes.all_products_collection_url | default: '/collections/all' }}"
+                  class="bloom-collection-switcher__pill{% if collection.handle == 'all' %} is-active{% endif %}"
+                >
+                  <span class="bloom-collection-switcher__thumb" aria-hidden="true">
+                    <img src="{{ 'bloom-trending-1.jpg' | asset_url }}" alt="" width="30" height="30" loading="lazy">
+                  </span>
+                  <span>{{ section_st.all_collections_label | default: 'All Plants' }}</span>
+                </a>
+                {%- assign sw_count = 0 -%}
+                {%- for col in collections -%}
+                  {%- if col.handle != 'all' and col.handle != 'frontpage' and col.products_count > 0 -%}
+                    {%- assign sw_count = sw_count | plus: 1 -%}
+                    {%- if sw_count <= 8 -%}
+                      {%- liquid
+                        assign col_thumb = col.featured_image | default: col.products.first.featured_image
+                        assign fb_idx = sw_count | modulo: 8 | plus: 1
+                        assign fb_name = 'bloom-trending-' | append: fb_idx | append: '.jpg'
+                      -%}
+                      <a
+                        href="{{ col.url }}"
+                        class="bloom-collection-switcher__pill{% if col.handle == collection.handle %} is-active{% endif %}"
+                      >
+                        <span class="bloom-collection-switcher__thumb" aria-hidden="true">
+                          {%- if col_thumb != blank -%}
+                            <img src="{{ col_thumb | image_url: width: 80 }}" alt="" width="30" height="30" loading="lazy">
+                          {%- else -%}
+                            <img src="{{ fb_name | asset_url }}" alt="" width="30" height="30" loading="lazy">
+                          {%- endif -%}
+                        </span>
+                        <span>{{ col.title }}</span>
+                        <span class="bloom-collection-switcher__count">({{ col.products_count }})</span>
+                      </a>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </nav>
+          {%- endif -%}
+
           {%- render 'collection-toolbar',
             section_st: section_st,
             pageurl: view,
@@ -312,6 +356,55 @@
           {% if enable_filtering and filter_layout == 'vertical' %}</div>{% endif %}
         </div>
       </div>
+
+      {%- if section_st.show_collections_showcase != false -%}
+        {%- assign showcase_items = 0 -%}
+        {%- capture showcase_cards -%}
+          {%- for col in collections -%}
+            {%- if col.handle != 'all' and col.handle != 'frontpage' and col.handle != collection.handle and col.products_count > 0 -%}
+              {%- assign showcase_items = showcase_items | plus: 1 -%}
+              {%- if showcase_items <= 4 -%}
+                {%- liquid
+                  assign sc_img = col.featured_image | default: col.products.first.featured_image
+                  assign sc_fb_idx = showcase_items | plus: 2
+                  assign sc_fb_asset = 'bloom-trending-' | append: sc_fb_idx | append: '.jpg'
+                -%}
+                <a href="{{ col.url }}" class="bloom-cp-collections-showcase__card">
+                  <div class="bloom-cp-collections-showcase__media">
+                    {%- if sc_img != blank -%}
+                      {{ sc_img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '320, 480, 700', alt: col.title | escape }}
+                    {%- else -%}
+                      <img src="{{ sc_fb_asset | asset_url }}" alt="{{ col.title | escape }}" loading="lazy" width="700" height="875">
+                    {%- endif -%}
+                  </div>
+                  <div class="bloom-cp-collections-showcase__meta">
+                    <h3 class="bloom-cp-collections-showcase__title">{{ col.title }}</h3>
+                    <span class="bloom-cp-collections-showcase__count">{{ col.products_count }} {% if col.products_count == 1 %}plant{% else %}plants{% endif %}</span>
+                  </div>
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- if showcase_items > 0 -%}
+          <div class="bloom-cp-collections-showcase bloom-cp-anim">
+            <div class="bloom-cp-collections-showcase__header">
+              <div>
+                <span class="bloom-cp-collections-showcase__eyebrow">CURATED SPACES</span>
+                <h2 class="bloom-cp-collections-showcase__heading">{{ section_st.collections_showcase_heading | default: 'Explore More Collections' }}</h2>
+              </div>
+              <a href="{{ routes.collections_url | default: '/collections' }}" class="bloom-cp-collections-showcase__all">
+                <span>View All Collections</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <div class="bloom-cp-collections-showcase__grid">
+              {{ showcase_cards }}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
     </div>
   </grid-list>
 </section>
@@ -546,6 +639,34 @@
       "max": 7,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Collection Switcher & Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collections_bar",
+      "label": "Show top collection switcher pills",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_collections_label",
+      "label": "All plants pill label",
+      "default": "All Plants"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collections_showcase",
+      "label": "Show bottom Explore Collections grid",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "collections_showcase_heading",
+      "label": "Collections showcase heading",
+      "default": "Explore More Collections"
     },
     {
       "type": "header",

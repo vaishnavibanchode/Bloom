@@ -1,0 +1,542 @@
+{{ 'bloom-planti-faqs.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign section_st = section.settings
+  assign faq_title  = section_st.heading | default: 'Frequently Asked Questions'
+  assign faq_sub    = section_st.subtitle | default: 'Everything you need to know about plant care, live botanical delivery, potting, and orders.'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .bloom-faq-section {
+    --bfq-bg:        {{ section_st.background_color | default: '#FAF9F0' }};
+    --bfq-card-bg:   {{ section_st.card_background_color | default: '#ECECE4' }};
+    --bfq-forest:    {{ section_st.accent_color | default: '#234332' }};
+    --bfq-text:      {{ section_st.text_color | default: '#364F40' }};
+    --bfq-max-width: {{ section_st.container_max_width | default: 1360 }}px;
+    --bfq-pt:        {{ section_st.padding_top | default: 64 }}px;
+    --bfq-pb:        {{ section_st.padding_bottom | default: 96 }}px;
+    --bfq-pt-mb:     {{ section_st.mobile_padding_top | default: 40 }}px;
+    --bfq-pb-mb:     {{ section_st.mobile_padding_bottom | default: 56 }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="bloom-planti-faqs-{{ section.id }}"
+  class="bloom-faq-section"
+  data-section-id="{{ section.id }}"
+>
+  <div class="bloom-faq__container">
+
+    <!-- ================================================================
+         HEADER, SEARCH & TOPIC FILTER PILLS
+         ================================================================ -->
+    <header class="bloom-faq__header bloom-faq-reveal">
+      {%- if section_st.show_breadcrumbs -%}
+        <nav class="bloom-faq__breadcrumbs" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{ page.title | default: 'FAQs' }}</span>
+        </nav>
+      {%- endif -%}
+
+      {%- if section_st.eyebrow != blank -%}
+        <span class="bloom-faq__eyebrow">{{ section_st.eyebrow }}</span>
+      {%- endif -%}
+
+      <h1 class="bloom-faq__heading">{{ faq_title }}</h1>
+
+      {%- if faq_sub != blank -%}
+        <p class="bloom-faq__subtitle">{{ faq_sub }}</p>
+      {%- endif -%}
+
+      {%- if section_st.enable_search -%}
+        <div class="bloom-faq__search-wrap">
+          <span class="bloom-faq__search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            class="bloom-faq__search-input"
+            placeholder="{{ section_st.search_placeholder | default: 'Search questions (e.g. watering, shipping, sunlight)...' }}"
+            aria-label="Search FAQs"
+            data-faq-search
+          >
+          <button type="button" class="bloom-faq__search-clear" aria-label="Clear search" data-faq-search-clear>&times;</button>
+        </div>
+      {%- endif -%}
+
+      <div class="bloom-faq__tabs" role="tablist" aria-label="FAQ categories">
+        <button type="button" class="bloom-faq__tab is-active" data-faq-tab="all">All Topics</button>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'title' and block.settings.title != blank -%}
+            <button
+              type="button"
+              class="bloom-faq__tab"
+              data-faq-tab="group-{{ forloop.index }}"
+            >
+              {{ block.settings.title }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN 2-COLUMN SPLIT: STICKY HELP CARD + ACCORDION GROUPS
+         ================================================================ -->
+    <div class="bloom-faq__grid">
+
+      <!-- Left Sticky Support Card -->
+      <aside class="bloom-faq__sidebar bloom-faq-reveal" style="--reveal-delay: 80ms;">
+        <div class="bloom-faq__help-card">
+          <div class="bloom-faq__help-media">
+            {%- if section_st.sidebar_image != blank -%}
+              {{ section_st.sidebar_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: section_st.sidebar_heading | escape }}
+            {%- else -%}
+              <img
+                src="{{ 'bloom-paired-lifestyle-1.jpg' | asset_url }}"
+                alt="Bloom plant care support"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+            {%- endif -%}
+          </div>
+
+          <h2 class="bloom-faq__help-title">{{ section_st.sidebar_heading | default: 'Still have questions?' }}</h2>
+          <div class="bloom-faq__help-desc">
+            {{ section_st.sidebar_description | default: '<p>Our plant specialists are happy to help with sizing, lighting advice, or tracking your live-plant delivery.</p>' }}
+          </div>
+
+          <ul class="bloom-faq__perks">
+            <li class="bloom-faq__perk">
+              <span class="bloom-faq__perk-dot" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Eco-cushioned live plant packaging</span>
+            </li>
+            <li class="bloom-faq__perk">
+              <span class="bloom-faq__perk-dot" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>30-day plant happiness guarantee</span>
+            </li>
+            <li class="bloom-faq__perk">
+              <span class="bloom-faq__perk-dot" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Free care cheat sheet with every order</span>
+            </li>
+          </ul>
+
+          <div class="bloom-faq__help-actions">
+            {%- if section_st.first_button_label != blank -%}
+              <a
+                href="{{ section_st.first_button_link | default: '/pages/contact' }}"
+                class="bloom-faq__btn-primary"
+              >
+                <span>{{ section_st.first_button_label }}</span>
+                <span class="bloom-faq__btn-arrow" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="2.5" y1="9.5" x2="9.5" y2="2.5"></line>
+                    <polyline points="4 2.5 9.5 2.5 9.5 8"></polyline>
+                  </svg>
+                </span>
+              </a>
+            {%- endif -%}
+
+            {%- if section_st.second_button_label != blank -%}
+              <a
+                href="{{ section_st.second_button_link | default: '/collections/all' }}"
+                class="bloom-faq__btn-outline"
+              >
+                {{ section_st.second_button_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Accordion Groups -->
+      <div class="bloom-faq__list-col">
+        {%- liquid
+          assign current_group_id = 'group-0'
+          assign in_group = false
+          assign item_idx = 0
+        -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'title' -%}
+            {%- if in_group -%}
+              </div>
+            {%- endif -%}
+            {%- assign current_group_id = 'group-' | append: forloop.index -%}
+            {%- assign in_group = true -%}
+            <div class="bloom-faq__group bloom-faq-reveal" data-faq-group="{{ current_group_id }}" style="--reveal-delay: 100ms;">
+              <h2 class="bloom-faq__group-title" {{ block.shopify_attributes }}>
+                {{ block.settings.title }}
+              </h2>
+          {%- elsif block.type == 'faq' -%}
+            {%- unless in_group -%}
+              {%- assign in_group = true -%}
+              <div class="bloom-faq__group bloom-faq-reveal" data-faq-group="group-0">
+            {%- endunless -%}
+            {%- assign item_idx = item_idx | plus: 1 -%}
+            {%- assign open_first = false -%}
+            {%- if item_idx == 1 -%}
+              {%- assign open_first = true -%}
+            {%- endif -%}
+            <div
+              class="bloom-faq__item bloom-faq-reveal{% if open_first %} is-open{% endif %}"
+              data-faq-item
+              data-search-text="{{ block.settings.question | downcase | escape }} {{ block.settings.answer | strip_html | downcase | escape }}"
+              style="--reveal-delay: {{ forloop.index0 | modulo: 5 | times: 45 }}ms;"
+              {{ block.shopify_attributes }}
+            >
+              <button
+                type="button"
+                class="bloom-faq__trigger"
+                aria-expanded="{% if open_first %}true{% else %}false{% endif %}"
+                data-faq-trigger
+              >
+                <span>{{ block.settings.question }}</span>
+                <span class="bloom-faq__plus" aria-hidden="true"></span>
+              </button>
+              <div class="bloom-faq__panel">
+                <div class="bloom-faq__panel-inner">
+                  <div class="bloom-faq__answer">
+                    {{ block.settings.answer }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if in_group -%}
+          </div>
+        {%- endif -%}
+
+        <div class="bloom-faq__empty" data-faq-empty>
+          <p>No questions match your search. Try another keyword or reach out to our team.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('bloom-planti-faqs-{{ section.id }}');
+    if (!root) return;
+
+    // 1. Staggered Scroll-Reveal Observer
+    const reveals = Array.from(root.querySelectorAll('.bloom-faq-reveal'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-revealed'); });
+    }
+
+    // 2. Smooth Accordion Toggle
+    const items = Array.from(root.querySelectorAll('[data-faq-item]'));
+    items.forEach(function (item) {
+      const btn = item.querySelector('[data-faq-trigger]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    // 3. Category Tabs & Search Filter
+    const tabs = Array.from(root.querySelectorAll('[data-faq-tab]'));
+    const groups = Array.from(root.querySelectorAll('[data-faq-group]'));
+    const searchInput = root.querySelector('[data-faq-search]');
+    const searchClear = root.querySelector('[data-faq-search-clear]');
+    const emptyMsg = root.querySelector('[data-faq-empty]');
+
+    let activeTab = 'all';
+    let query = '';
+
+    function filterFaqs() {
+      let totalVisible = 0;
+
+      groups.forEach(function (group) {
+        const gid = group.getAttribute('data-faq-group');
+        const matchesTab = activeTab === 'all' || gid === activeTab;
+        const groupItems = Array.from(group.querySelectorAll('[data-faq-item]'));
+        let groupVisibleCount = 0;
+
+        groupItems.forEach(function (item) {
+          const text = item.getAttribute('data-search-text') || '';
+          const matchesQuery = !query || text.indexOf(query) !== -1;
+          const show = matchesTab && matchesQuery;
+          item.classList.toggle('is-hidden', !show);
+
+          if (show) {
+            groupVisibleCount++;
+            totalVisible++;
+            if (query) {
+              item.classList.add('is-open');
+              const b = item.querySelector('[data-faq-trigger]');
+              if (b) b.setAttribute('aria-expanded', 'true');
+            }
+          }
+        });
+
+        group.classList.toggle('is-hidden', groupVisibleCount === 0);
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        activeTab = tab.getAttribute('data-faq-tab') || 'all';
+        filterFaqs();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value.trim().toLowerCase();
+        if (searchClear) searchClear.classList.toggle('is-visible', query.length > 0);
+        filterFaqs();
+      });
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        query = '';
+        searchClear.classList.remove('is-visible');
+        filterFaqs();
+        searchInput.focus();
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bloom Planti FAQs",
+  "tag": "section",
+  "class": "section-bloom-planti-faqs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "PLANT CARE & SUPPORT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Everything you need to know about indoor plant care, safe botanical delivery, potting, and orders."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable live FAQ search bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search questions (e.g. watering, shipping, sunlight)..."
+    },
+    {
+      "type": "header",
+      "content": "Sticky Help Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "sidebar_image",
+      "label": "Help card photo"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_heading",
+      "label": "Help card heading",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "richtext",
+      "id": "sidebar_description",
+      "label": "Help card description",
+      "default": "<p>Our plant specialists are happy to help with room lighting advice, planter sizing, or tracking your live-plant delivery.</p>"
+    },
+    {
+      "type": "text",
+      "id": "first_button_label",
+      "label": "Primary button label",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "url",
+      "id": "first_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "second_button_label",
+      "label": "Secondary button label",
+      "default": "SHOP ALL PLANTS"
+    },
+    {
+      "type": "url",
+      "id": "second_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Page background",
+      "default": "#FAF9F0"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Help card background",
+      "default": "#ECECE4"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Primary forest green",
+      "default": "#234332"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text color",
+      "default": "#364F40"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container max width (px)",
+      "min": 1100,
+      "max": 1600,
+      "step": 20,
+      "default": 1360
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop padding top (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop padding bottom (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile padding top (px)",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile padding bottom (px)",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Category Title",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title",
+          "default": "Plant Care & Light"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Question & Answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How often should I water my indoor plants?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Check the top 1–2 inches of soil with your finger—when it feels dry to the touch, water thoroughly until excess drains from the bottom. Avoid letting pots sit in standing water.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bloom Planti FAQs"
+    }
+  ]
+}
+{% endschema %}

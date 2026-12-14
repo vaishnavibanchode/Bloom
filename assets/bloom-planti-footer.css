@@ -27,19 +27,19 @@
    Root Variables (all scoped inside .bloom-footer)
    -------------------------------------------------------------------------- */
 .bloom-footer {
-  --bf-bg:            #214735;
-  --bf-text:          #ffffff;
+  --bf-bg: #214735;
+  --bf-text: #ffffff;
   --bf-text-secondary: #F2F4EF;
-  --bf-divider:       rgba(255, 255, 255, 0.16);
+  --bf-divider: rgba(255, 255, 255, 0.16);
   --bf-wordmark-color: #567565;
-  --bf-serif:         'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --bf-sans:          'Instrument Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --bf-max-width:     1410px;
-  --bf-col-gap:       48px;
-  --bf-pt:            64px;
-  --bf-pb:            24px;
-  --bf-mobile-pt:     48px;
-  --bf-mobile-pb:     20px;
+  --bf-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --bf-sans: 'Instrument Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bf-max-width: 1410px;
+  --bf-col-gap: 48px;
+  --bf-pt: 64px;
+  --bf-pb: 24px;
+  --bf-mobile-pt: 48px;
+  --bf-mobile-pb: 20px;
   --bf-brand-heading-size: 36px;
   --bf-newsletter-heading-size: 40px;
   --bf-wordmark-size: clamp(5.5rem, 28.5vw, 32rem);
@@ -632,7 +632,8 @@
   }
 
   .bloom-footer__newsletter-input {
-    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    font-size: 16px;
+    /* Prevents iOS Safari auto-zoom */
     min-width: 0;
   }
 
