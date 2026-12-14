@@ -44,7 +44,7 @@
     <header class="bloom-blog__header">
       {%- if section_st.show_breadcrumbs -%}
         <nav class="bloom-blog__breadcrumbs" aria-label="Breadcrumb">
-          <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+          <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
           <span aria-hidden="true">/</span>
           <span>{{ blog.title | default: blog_title }}</span>
         </nav>

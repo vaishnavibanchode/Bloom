@@ -11,7 +11,7 @@
   endif
   assign shop_title     = section_st.heading | default: page.title | default: 'Shop All Plants'
   assign shop_subtitle  = section_st.subtitle
-  assign items_to_show  = section_st.items_to_show | default: 20
+  assign items_to_show  = section_st.items_to_show | default: 25
   assign products_col   = section_st.items_per_row | default: 5
   assign mobile_cols    = section_st.items_per_row_mobile | default: '2'
   assign col_gap        = section_st.column_gap | default: 20
@@ -32,7 +32,7 @@
     <div class="bloom-shop-header__inner">
       {%- if section_st.show_breadcrumbs -%}
         <nav class="bloom-shop-header__breadcrumbs" aria-label="Breadcrumb">
-          <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+          <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
           <span aria-hidden="true">/</span>
           <span>{{ shop_title }}</span>
         </nav>
@@ -52,19 +52,29 @@
     data-section-id="{{ section.id }}"
   >
     <div class="fluid_container">
-      <!-- Collection Pills + Sort Toolbar -->
+      <!-- Interactive Filter Pills, Search, In-Stock & Custom Sort Dropdown -->
       <div class="bloom-shop-toolbar">
         {%- if section_st.show_collection_pills -%}
-          <nav class="bloom-shop-pills" aria-label="Collections">
-            <a href="{{ page.url | default: '/pages/shop' }}" class="bloom-shop-pill is-active">
+          <nav class="bloom-shop-pills" aria-label="Filter by collection">
+            <button
+              type="button"
+              class="bloom-shop-pill is-active"
+              data-collection-filter="all"
+            >
               {{ section_st.all_label | default: 'All Plants' }}
-            </a>
+            </button>
             {%- assign pill_count = 0 -%}
             {%- for col in collections -%}
               {%- if col.handle != 'all' and col.handle != 'frontpage' and col.products_count > 0 -%}
                 {%- assign pill_count = pill_count | plus: 1 -%}
                 {%- if pill_count <= 6 -%}
-                  <a href="{{ col.url }}" class="bloom-shop-pill">{{ col.title }}</a>
+                  <button
+                    type="button"
+                    class="bloom-shop-pill"
+                    data-collection-filter="{{ col.handle }}"
+                  >
+                    {{ col.title }}
+                  </button>
                 {%- endif -%}
               {%- endif -%}
             {%- endfor -%}
@@ -72,31 +82,94 @@
         {%- endif -%}
 
         <div class="bloom-shop-controls">
+          <div class="bloom-shop-search-wrap">
+            <span class="bloom-shop-search-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              class="bloom-shop-search-input"
+              placeholder="Search plants..."
+              aria-label="Search plants"
+              data-shop-search
+            >
+            <button
+              type="button"
+              class="bloom-shop-search-clear"
+              aria-label="Clear search"
+              data-shop-search-clear
+            >&times;</button>
+          </div>
+
+          <button
+            type="button"
+            class="bloom-shop-stock-btn"
+            aria-pressed="false"
+            data-shop-instock
+          >
+            <span class="bloom-shop-stock-dot" aria-hidden="true"></span>
+            <span>In stock</span>
+          </button>
+
           {%- if target_col != blank -%}
-            <span class="bloom-shop-count">
+            <span class="bloom-shop-count" data-shop-count>
               {{ target_col.all_products_count }} {% if target_col.all_products_count == 1 %}product{% else %}products{% endif %}
             </span>
           {%- endif -%}
 
           {%- if section_st.enable_sorting -%}
-            <div class="bloom-shop-sort-wrap">
-              <label for="bloom-shop-sort-{{ section.id }}" class="bloom-contact__sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Sort products</label>
-              <select
-                id="bloom-shop-sort-{{ section.id }}"
-                class="bloom-shop-sort"
-                data-shop-sort
+            <div class="bloom-shop-dropdown" data-shop-dropdown>
+              <button
+                type="button"
+                class="bloom-shop-dropdown__trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                data-dropdown-trigger
               >
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="title-asc">Alphabetically: A–Z</option>
-                <option value="title-desc">Alphabetically: Z–A</option>
-              </select>
-              <span class="bloom-shop-sort-arrow" aria-hidden="true">
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
-                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+                <span class="bloom-shop-dropdown__prefix">Sort:</span>
+                <span class="bloom-shop-dropdown__value" data-dropdown-label>Featured</span>
+                <span class="bloom-shop-dropdown__chevron" aria-hidden="true">
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="bloom-shop-dropdown__menu" role="listbox" aria-label="Sort products">
+                <button type="button" class="bloom-shop-dropdown__option is-selected" role="option" aria-selected="true" data-sort-value="featured" data-sort-label="Featured">
+                  <span>Featured</span>
+                  <span class="bloom-shop-dropdown__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                </button>
+                <button type="button" class="bloom-shop-dropdown__option" role="option" aria-selected="false" data-sort-value="price-asc" data-sort-label="Price: Low to High">
+                  <span>Price: Low to High</span>
+                  <span class="bloom-shop-dropdown__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                </button>
+                <button type="button" class="bloom-shop-dropdown__option" role="option" aria-selected="false" data-sort-value="price-desc" data-sort-label="Price: High to Low">
+                  <span>Price: High to Low</span>
+                  <span class="bloom-shop-dropdown__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                </button>
+                <button type="button" class="bloom-shop-dropdown__option" role="option" aria-selected="false" data-sort-value="title-asc" data-sort-label="Name: A–Z">
+                  <span>Name: A–Z</span>
+                  <span class="bloom-shop-dropdown__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                </button>
+                <button type="button" class="bloom-shop-dropdown__option" role="option" aria-selected="false" data-sort-value="title-desc" data-sort-label="Name: Z–A">
+                  <span>Name: Z–A</span>
+                  <span class="bloom-shop-dropdown__check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                </button>
+              </div>
             </div>
           {%- endif -%}
         </div>
@@ -178,6 +251,9 @@
                   data-featured-index="{{ forloop.index0 }}"
                   data-price="{{ product.price | default: 0 }}"
                   data-title="{{ product.title | downcase | escape }}"
+                  data-search-text="{{ product.title | downcase | escape }} {{ product.vendor | downcase | escape }} {{ product.tags | join: ' ' | downcase | escape }}"
+                  data-collections=",{{ product.collections | map: 'handle' | join: ',' }},"
+                  data-available="{{ product.available }}"
                 >
                   {% render 'product-item',
                     scroll_animation: scroll_anim,
@@ -207,6 +283,11 @@
               {%- if show_promo and promo_rendered == false -%}
                 {{ promo_card_html }}
               {%- endif -%}
+            </div>
+
+            <div class="bloom-shop-empty" data-shop-empty style="display:none;">
+              <p>No plants match your current filter or search.</p>
+              <button type="button" class="bloom-shop-empty__reset" data-shop-reset>Reset Filters</button>
             </div>
           </div>
 
@@ -241,26 +322,53 @@
   (function () {
     const root = document.getElementById('bloom-planti-shop-{{ section.id }}');
     if (!root) return;
-    const sortSelect = root.querySelector('[data-shop-sort]');
+
     const grid = root.querySelector('#product-grid');
-    if (!sortSelect || !grid) return;
+    if (!grid) return;
 
-    sortSelect.addEventListener('change', function () {
-      const mode = this.value;
-      const promo = grid.querySelector('.bloom-cp-promo-item');
-      const items = Array.from(grid.querySelectorAll('.bloom-shop-product-item'));
+    const promo = grid.querySelector('.bloom-cp-promo-item');
+    const items = Array.from(grid.querySelectorAll('.bloom-shop-product-item'));
+    const countEl = root.querySelector('[data-shop-count]');
+    const emptyEl = root.querySelector('[data-shop-empty]');
+    const resetBtn = root.querySelector('[data-shop-reset]');
 
+    // Filter state
+    const state = {
+      collection: 'all',
+      query: '',
+      inStockOnly: false,
+      sort: 'featured'
+    };
+
+    function applyFiltersAndSort() {
+      const visibleItems = [];
+
+      items.forEach(function (item) {
+        const cols = item.dataset.collections || '';
+        const text = item.dataset.searchText || '';
+        const avail = item.dataset.available === 'true';
+
+        const matchesCol = state.collection === 'all' || cols.indexOf(',' + state.collection + ',') !== -1;
+        const matchesQuery = !state.query || text.indexOf(state.query) !== -1;
+        const matchesStock = !state.inStockOnly || avail;
+
+        const isVisible = matchesCol && matchesQuery && matchesStock;
+        item.classList.toggle('is-hidden', !isVisible);
+        if (isVisible) visibleItems.push(item);
+      });
+
+      // Sort all items cleanly
       items.sort(function (a, b) {
-        if (mode === 'price-asc') {
+        if (state.sort === 'price-asc') {
           return Number(a.dataset.price || 0) - Number(b.dataset.price || 0);
         }
-        if (mode === 'price-desc') {
+        if (state.sort === 'price-desc') {
           return Number(b.dataset.price || 0) - Number(a.dataset.price || 0);
         }
-        if (mode === 'title-asc') {
+        if (state.sort === 'title-asc') {
           return (a.dataset.title || '').localeCompare(b.dataset.title || '');
         }
-        if (mode === 'title-desc') {
+        if (state.sort === 'title-desc') {
           return (b.dataset.title || '').localeCompare(a.dataset.title || '');
         }
         return Number(a.dataset.featuredIndex || 0) - Number(b.dataset.featuredIndex || 0);
@@ -269,21 +377,147 @@
       const promoPos = {{ promo_pos | default: 4 }};
       const frag = document.createDocumentFragment();
       let insertedPromo = false;
+      let visCount = 0;
 
-      items.forEach(function (item, idx) {
-        if (promo && !insertedPromo && idx + 1 === promoPos) {
-          frag.appendChild(promo);
-          insertedPromo = true;
+      items.forEach(function (item) {
+        const isVis = !item.classList.contains('is-hidden');
+        if (isVis) {
+          visCount++;
+          if (promo && !insertedPromo && visCount === promoPos) {
+            frag.appendChild(promo);
+            insertedPromo = true;
+          }
         }
         frag.appendChild(item);
       });
 
-      if (promo && !insertedPromo) {
-        frag.appendChild(promo);
+      if (promo) {
+        promo.style.display = visibleItems.length > 0 ? '' : 'none';
+        if (!insertedPromo) {
+          frag.appendChild(promo);
+        }
       }
 
       grid.appendChild(frag);
+
+      if (countEl) {
+        countEl.textContent = visibleItems.length + (visibleItems.length === 1 ? ' product' : ' products');
+      }
+      if (emptyEl) {
+        emptyEl.style.display = visibleItems.length === 0 ? 'block' : 'none';
+      }
+    }
+
+    // 1. Collection pills
+    const colPills = Array.from(root.querySelectorAll('[data-collection-filter]'));
+    colPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        colPills.forEach(function (p) { p.classList.remove('is-active'); });
+        pill.classList.add('is-active');
+        state.collection = pill.getAttribute('data-collection-filter') || 'all';
+        applyFiltersAndSort();
+      });
     });
+
+    // 2. Live search
+    const searchInput = root.querySelector('[data-shop-search]');
+    const searchClear = root.querySelector('[data-shop-search-clear]');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value.trim().toLowerCase();
+        if (searchClear) {
+          searchClear.classList.toggle('is-visible', state.query.length > 0);
+        }
+        applyFiltersAndSort();
+      });
+    }
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.query = '';
+        searchClear.classList.remove('is-visible');
+        applyFiltersAndSort();
+        searchInput.focus();
+      });
+    }
+
+    // 3. In-stock toggle
+    const stockBtn = root.querySelector('[data-shop-instock]');
+    if (stockBtn) {
+      stockBtn.addEventListener('click', function () {
+        state.inStockOnly = !state.inStockOnly;
+        stockBtn.classList.toggle('is-active', state.inStockOnly);
+        stockBtn.setAttribute('aria-pressed', state.inStockOnly ? 'true' : 'false');
+        applyFiltersAndSort();
+      });
+    }
+
+    // 4. Custom Sort Dropdown
+    const dropdown = root.querySelector('[data-shop-dropdown]');
+    if (dropdown) {
+      const trigger = dropdown.querySelector('[data-dropdown-trigger]');
+      const labelEl = dropdown.querySelector('[data-dropdown-label]');
+      const options = Array.from(dropdown.querySelectorAll('[data-sort-value]'));
+
+      function closeDropdown() {
+        dropdown.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      if (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const willOpen = !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function (e) {
+          e.stopPropagation();
+          options.forEach(function (o) {
+            o.classList.remove('is-selected');
+            o.setAttribute('aria-selected', 'false');
+          });
+          opt.classList.add('is-selected');
+          opt.setAttribute('aria-selected', 'true');
+          state.sort = opt.getAttribute('data-sort-value') || 'featured';
+          if (labelEl) {
+            labelEl.textContent = opt.getAttribute('data-sort-label') || opt.textContent.trim();
+          }
+          closeDropdown();
+          applyFiltersAndSort();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) closeDropdown();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDropdown();
+      });
+    }
+
+    // 5. Reset button
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state.collection = 'all';
+        state.query = '';
+        state.inStockOnly = false;
+        colPills.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-collection-filter') === 'all');
+        });
+        if (searchInput) searchInput.value = '';
+        if (searchClear) searchClear.classList.remove('is-visible');
+        if (stockBtn) {
+          stockBtn.classList.remove('is-active');
+          stockBtn.setAttribute('aria-pressed', 'false');
+        }
+        applyFiltersAndSort();
+      });
+    }
   })();
 </script>
 
@@ -349,7 +583,7 @@
       "min": 5,
       "max": 48,
       "step": 1,
-      "default": 20
+      "default": 25
     },
     {
       "type": "range",
