@@ -142,7 +142,7 @@
             "description": "Bring life and calm into your space.",
             "show_button": true,
             "button_label": "SHOP NOW",
-            "button_link": ""
+            "button_link": "shopify://collections/living-room-plants"
           }
         },
         "card_XFUi7W": {
@@ -154,7 +154,7 @@
             "description": "Fresh plants that transform your home.",
             "show_button": true,
             "button_label": "SHOP NOW",
-            "button_link": ""
+            "button_link": "shopify://collections/office-plants"
           }
         },
         "card_9NhiY9": {
@@ -166,7 +166,7 @@
             "description": "Healthy plants delivered to your door.",
             "show_button": true,
             "button_label": "SHOP NOW",
-            "button_link": ""
+            "button_link": "shopify://collections/bathroom-plant"
           }
         }
       },
