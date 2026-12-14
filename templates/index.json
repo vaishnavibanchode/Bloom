@@ -226,7 +226,7 @@
           "type": "card",
           "settings": {
             "label": "Bright light",
-            "link": "",
+            "link": "shopify://products/parlor-palm",
             "image_focal_point": "center center",
             "alt_text": "",
             "overlay_opacity_override": 0
@@ -236,7 +236,7 @@
           "type": "card",
           "settings": {
             "label": "Easy care",
-            "link": "",
+            "link": "shopify://products/parlor-palm",
             "image_focal_point": "center center",
             "alt_text": "",
             "overlay_opacity_override": 0
@@ -246,7 +246,7 @@
           "type": "card",
           "settings": {
             "label": "Pet friendly",
-            "link": "",
+            "link": "shopify://products/aglaonema-wishes",
             "image_focal_point": "center center",
             "alt_text": "",
             "overlay_opacity_override": 0
@@ -256,7 +256,7 @@
           "type": "card",
           "settings": {
             "label": "Indoor plants",
-            "link": "",
+            "link": "shopify://products/golden-snake-plant",
             "image_focal_point": "center center",
             "alt_text": "",
             "overlay_opacity_override": 0
