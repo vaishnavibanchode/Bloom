@@ -38,7 +38,7 @@
             "highlighted_phrase": "Green Space",
             "description": "Shop elegant plants and handcrafted planters for a thriving botanical home.",
             "button_label": "EXPLORE PLANTS",
-            "button_link": "",
+            "button_link": "shopify://collections/all",
             "button_label_2": "CARE GUIDES",
             "button_link_2": "",
             "overlay_opacity_override": 0
