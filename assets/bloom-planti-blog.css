@@ -1,0 +1,594 @@
+/* ==========================================================================
+   BLOOM: Planti-Inspired Blog Page ("The Plant Journal")
+   Scoped to .bloom-blog-section & body.blog canvas
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+body.blog,
+body.blog #MainContent {
+  background-color: #FAF9F0;
+}
+
+.bloom-blog-section {
+  --bb-bg:           #FAF9F0;
+  --bb-card-bg:      #ECECE4;
+  --bb-media-bg:     #F4F2EA;
+  --bb-surface:      #FFFFFF;
+  --bb-forest:       #234332;
+  --bb-forest-hover: #183024;
+  --bb-moss:         #386D50;
+  --bb-text:         #364F40;
+  --bb-muted:        #6D7B70;
+  --bb-border:       rgba(35, 67, 50, 0.12);
+  --bb-serif:        "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  --bb-sans:         "Plus Jakarta Sans", var(--font-body-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  --bb-max-width:    1400px;
+  --bb-pt:           64px;
+  --bb-pb:           88px;
+
+  width: 100%;
+  background-color: var(--bb-bg);
+  color: var(--bb-forest);
+  font-family: var(--bb-sans);
+  padding: var(--bb-pt) 32px var(--bb-pb);
+  box-sizing: border-box;
+}
+
+.bloom-blog__container {
+  max-width: var(--bb-max-width);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Blog Header
+   -------------------------------------------------------------------------- */
+.bloom-blog__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 34px;
+}
+
+.bloom-blog__breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--bb-muted);
+  margin-bottom: 14px;
+}
+
+.bloom-blog__breadcrumbs a {
+  color: var(--bb-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bloom-blog__breadcrumbs a:hover {
+  color: var(--bb-forest);
+}
+
+.bloom-blog__eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+  margin-bottom: 10px;
+}
+
+.bloom-blog__heading {
+  font-family: var(--bb-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4.6vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--bb-forest);
+  margin: 0 0 14px 0;
+}
+
+.bloom-blog__heading em {
+  font-style: italic;
+}
+
+.bloom-blog__subtitle {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--bb-text);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tag Filter Pill Bar
+   -------------------------------------------------------------------------- */
+.bloom-blog__tags-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 44px;
+}
+
+.bloom-blog__tags-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.bloom-blog__tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  background-color: var(--bb-surface);
+  border: 1px solid #DFDDD1;
+  color: var(--bb-forest);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+}
+
+.bloom-blog__tag-pill:hover {
+  background-color: rgba(35, 67, 50, 0.06);
+  border-color: rgba(35, 67, 50, 0.28);
+}
+
+.bloom-blog__tag-pill.is-active {
+  background-color: var(--bb-forest);
+  border-color: var(--bb-forest);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(35, 67, 50, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Featured Lead Article Split Card
+   -------------------------------------------------------------------------- */
+.bloom-blog__featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  background-color: var(--bb-card-bg);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 52px;
+  align-items: stretch;
+}
+
+.bloom-blog__featured-media {
+  position: relative;
+  display: block;
+  min-height: 410px;
+  height: 100%;
+  background-color: var(--bb-media-bg);
+  overflow: hidden;
+}
+
+.bloom-blog__featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-blog__featured:hover .bloom-blog__featured-media img {
+  transform: scale(1.035);
+}
+
+.bloom-blog__featured-body {
+  padding: 44px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.bloom-blog__featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.bloom-blog__pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: var(--bb-bg);
+  color: var(--bb-forest);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bloom-blog__meta-text {
+  font-size: 12.5px;
+  color: var(--bb-muted);
+  font-weight: 500;
+}
+
+.bloom-blog__featured-title {
+  font-family: var(--bb-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--bb-forest);
+  margin: 0 0 16px 0;
+}
+
+.bloom-blog__featured-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bloom-blog__featured-title a:hover {
+  color: var(--bb-moss);
+}
+
+.bloom-blog__featured-excerpt {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--bb-text);
+  margin: 0 0 26px 0;
+}
+
+.bloom-blog__featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.bloom-blog__author {
+  font-size: 13px;
+  color: var(--bb-muted);
+}
+
+.bloom-blog__author strong {
+  color: var(--bb-forest);
+  font-weight: 600;
+}
+
+.bloom-blog__cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--bb-forest);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bloom-blog__cta-pill:hover {
+  background-color: var(--bb-forest-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(35, 67, 50, 0.2);
+}
+
+.bloom-blog__cta-arrow {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--bb-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.bloom-blog__cta-pill:hover .bloom-blog__cta-arrow {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* --------------------------------------------------------------------------
+   3-Column Editorial Article Grid
+   -------------------------------------------------------------------------- */
+.bloom-blog__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bb-cols, 3), minmax(0, 1fr));
+  gap: 44px 28px;
+  width: 100%;
+}
+
+.bloom-blog__card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.bloom-blog__card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--bb-ratio, 4 / 3);
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bb-media-bg);
+  margin-bottom: 18px;
+}
+
+.bloom-blog__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-blog__card:hover .bloom-blog__card-media img {
+  transform: scale(1.045);
+}
+
+.bloom-blog__card-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background-color: rgba(250, 249, 240, 0.94);
+  color: var(--bb-forest);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+.bloom-blog__card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--bb-muted);
+  margin-bottom: 8px;
+}
+
+.bloom-blog__meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--bb-muted);
+  display: inline-block;
+}
+
+.bloom-blog__card-title {
+  font-family: var(--bb-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--bb-forest);
+  margin: 0 0 10px 0;
+}
+
+.bloom-blog__card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bloom-blog__card-title a:hover {
+  color: var(--bb-moss);
+}
+
+.bloom-blog__card-excerpt {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--bb-text);
+  margin: 0 0 14px 0;
+}
+
+.bloom-blog__read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bb-forest);
+  text-decoration: none;
+  margin-top: auto;
+  transition: color 0.2s ease;
+}
+
+.bloom-blog__read-link svg {
+  transition: transform 0.22s ease;
+}
+
+.bloom-blog__read-link:hover {
+  color: var(--bb-moss);
+}
+
+.bloom-blog__read-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Pagination Pills
+   -------------------------------------------------------------------------- */
+.bloom-blog__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.bloom-blog__page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background-color: var(--bb-surface);
+  border: 1px solid #DFDDD1;
+  color: var(--bb-forest);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.bloom-blog__page-btn:hover {
+  border-color: var(--bb-forest);
+  background-color: rgba(35, 67, 50, 0.05);
+}
+
+.bloom-blog__page-btn.is-current {
+  background-color: var(--bb-forest);
+  border-color: var(--bb-forest);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Journal Callout Strip
+   -------------------------------------------------------------------------- */
+.bloom-blog__callout {
+  margin-top: 64px;
+  background-color: var(--bb-card-bg);
+  border-radius: 24px;
+  padding: 40px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.bloom-blog__callout-copy {
+  max-width: 600px;
+  text-align: left;
+}
+
+.bloom-blog__callout-heading {
+  font-family: var(--bb-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.15;
+  color: var(--bb-forest);
+  margin: 0 0 8px 0;
+}
+
+.bloom-blog__callout-text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--bb-text);
+  margin: 0;
+}
+
+.bloom-blog__empty {
+  text-align: center;
+  padding: 56px 24px;
+  background-color: var(--bb-card-bg);
+  border-radius: 20px;
+  color: var(--bb-text);
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Tablet & Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .bloom-blog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 22px;
+  }
+
+  .bloom-blog__featured {
+    grid-template-columns: 1fr;
+  }
+
+  .bloom-blog__featured-media {
+    min-height: 300px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .bloom-blog__featured-body {
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bloom-blog-section {
+    padding: var(--bb-pt-mb, 40px) 16px var(--bb-pb-mb, 56px);
+  }
+
+  .bloom-blog__header {
+    margin-bottom: 24px;
+  }
+
+  .bloom-blog__tags-wrap {
+    margin-bottom: 30px;
+    justify-content: flex-start;
+  }
+
+  .bloom-blog__tags-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bloom-blog__tags-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bloom-blog__featured {
+    border-radius: 20px;
+    margin-bottom: 36px;
+  }
+
+  .bloom-blog__featured-media {
+    min-height: 230px;
+  }
+
+  .bloom-blog__featured-body {
+    padding: 24px 20px;
+  }
+
+  .bloom-blog__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .bloom-blog__callout {
+    margin-top: 44px;
+    padding: 28px 22px;
+    border-radius: 20px;
+  }
+}
