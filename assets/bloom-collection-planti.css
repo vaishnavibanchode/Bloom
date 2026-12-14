@@ -1,0 +1,568 @@
+/* ==========================================================================
+   BLOOM: Planti-Inspired Collection Page Design
+   Matches the editorial botanical aesthetic (#FAF9F0 canvas, Instrument Serif
+   headings, 5-column product grid, left-aligned cards, olive NEW pill badge,
+   and 2-column "Bring nature home" promo card)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* --------------------------------------------------------------------------
+   Collection Page Canvas & Typography Scope
+   -------------------------------------------------------------------------- */
+body.collection {
+  background-color: #FAF9F0;
+}
+
+body.collection #MainContent,
+body.collection .sec__page-heading,
+body.collection .sec__collection-main,
+body.collection .sec__collection-main .loading-overlay {
+  background-color: #FAF9F0;
+}
+
+.bloom-collection-heading {
+  background-color: #FAF9F0;
+  color: #234332;
+  margin-bottom: 0 !important;
+  padding-top: calc(var(--section-pt, 48) * 1px);
+  padding-bottom: calc(var(--section-pb, 20) * 1px);
+}
+
+.bloom-collection-heading .heading-title {
+  font-family: "Instrument Serif", var(--font-heading-family), Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(36px, 4.2vw, 54px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.015em !important;
+  color: #234332 !important;
+  text-transform: none !important;
+}
+
+.bloom-collection-heading .page-title-breadcrumb,
+.bloom-collection-heading .page-title-breadcrumb a,
+.bloom-collection-heading .page-title-breadcrumb span {
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 13px;
+  color: #5C6B5E;
+}
+
+.bloom-collection-heading .page-title-breadcrumb a:hover {
+  color: #234332;
+}
+
+.bloom-collection-heading .heading-description {
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 15px;
+  color: #4A5D50;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Container Width Alignment (Matches Planti 1540px Layout)
+   -------------------------------------------------------------------------- */
+.sec__collection-main.bloom-collection-planti {
+  background-color: #FAF9F0;
+  color: #234332;
+  font-family: "Plus Jakarta Sans", var(--font-body-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-bottom: 72px;
+}
+
+.sec__collection-main.bloom-collection-planti .fluid_container {
+  max-width: 1540px;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  .sec__collection-main.bloom-collection-planti {
+    padding-bottom: 48px;
+  }
+  .sec__collection-main.bloom-collection-planti .fluid_container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar: Filter Pill, Count, View Modes, Sort Pill
+   -------------------------------------------------------------------------- */
+.bloom-collection-planti .toolbar-products {
+  padding-bottom: 16px;
+  margin-bottom: 28px !important;
+  border-bottom: 1px solid rgba(35, 67, 50, 0.1);
+  align-items: center;
+}
+
+.bloom-collection-planti .btn-filter {
+  background: #FFFFFF !important;
+  color: #234332 !important;
+  border: 1px solid #DFDDD1 !important;
+  border-radius: 9999px !important;
+  padding: 9px 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+}
+
+.bloom-collection-planti .btn-filter svg path {
+  fill: currentColor !important;
+}
+
+.bloom-collection-planti .btn-filter:hover {
+  background: #234332 !important;
+  color: #FFFFFF !important;
+  border-color: #234332 !important;
+}
+
+.bloom-collection-planti .toolbar-amount {
+  font-size: 13.5px;
+  color: #5C6B5E;
+  font-weight: 500;
+}
+
+.bloom-collection-planti .grid-mode,
+.bloom-collection-planti .view-mode {
+  color: #A2ACA3;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.bloom-collection-planti .grid-mode:hover,
+.bloom-collection-planti .grid-mode.active,
+.bloom-collection-planti .view-mode:hover,
+.bloom-collection-planti .view-mode.active {
+  color: #234332 !important;
+}
+
+.bloom-collection-planti .toolbar-sorter .select-selected {
+  background: #FFFFFF;
+  border: 1px solid #DFDDD1;
+  border-radius: 9999px;
+  padding: 7px 18px;
+  color: #234332;
+  font-size: 13px;
+  gap: 8px !important;
+  box-shadow: 0 2px 6px rgba(35, 67, 50, 0.04);
+}
+
+.bloom-collection-planti .toolbar-sorter .select-selected label {
+  border: none !important;
+  padding: 0 !important;
+  color: #5C6B5E;
+  font-weight: 500;
+}
+
+.bloom-collection-planti .toolbar-sorter .select-selected .heading-color {
+  color: #234332;
+  font-weight: 600;
+}
+
+.bloom-collection-planti .select-custom__content {
+  background: #FFFFFF;
+  border: 1px solid #E5E3D8;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(35, 67, 50, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Filter Drawer / Sidebar Styling
+   -------------------------------------------------------------------------- */
+.bloom-collection-planti .collection-filter,
+.bloom-collection-planti .collection-sidebar {
+  background-color: #FAF9F0 !important;
+  color: #234332;
+}
+
+.bloom-collection-planti .collapsible-heading {
+  color: #234332;
+  font-weight: 600;
+}
+
+.bloom-collection-planti .filter-item .checkbox {
+  border-radius: 4px;
+  border-color: #C7C5B8;
+}
+
+.bloom-collection-planti .current-filter filter-item .checkbox {
+  background-color: #234332 !important;
+  border-color: #234332 !important;
+}
+
+.bloom-collection-planti .drop-range {
+  background: linear-gradient(
+    90deg,
+    #DEDCD0 var(--range-from),
+    #234332 var(--range-from),
+    #234332 var(--range-to),
+    #DEDCD0 var(--range-to)
+  ) !important;
+}
+
+.bloom-collection-planti .price-range .range-slider::-webkit-slider-thumb {
+  box-shadow: inset 0 0 0 4px #234332 !important;
+}
+
+.bloom-collection-planti .price-range .range-slider::-moz-range-thumb {
+  box-shadow: inset 0 0 0 4px #234332 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5-Column Responsive Product Grid
+   -------------------------------------------------------------------------- */
+.bloom-collection-planti #product-grid.grid {
+  display: grid;
+  gap: 36px 22px !important;
+  align-items: start;
+}
+
+@media screen and (min-width: 1200px) {
+  .bloom-collection-planti #product-grid.grid-columns-5 {
+    --col-desktop: 5 !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .bloom-collection-planti #product-grid.grid-columns-4 {
+    --col-desktop: 4 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .bloom-collection-planti #product-grid.grid-columns-3 {
+    --col-desktop: 3 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .bloom-collection-planti #product-grid.grid-columns-2 {
+    --col-desktop: 2 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199.98px) {
+  .bloom-collection-planti #product-grid.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px 18px !important;
+  }
+}
+
+@media screen and (max-width: 767.98px) {
+  .bloom-collection-planti #product-grid.grid {
+    gap: 26px 14px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Product Card Styling (Reference Image 1 Match)
+   -------------------------------------------------------------------------- */
+.bloom-collection-planti .product-item {
+  background: transparent;
+}
+
+.bloom-collection-planti .product-item__inner {
+  border-radius: 14px !important;
+  background-color: #F4F2EA !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.bloom-collection-planti .product-item__media--ratio {
+  --aspect-ratio: 1 / 1.04 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background-color: #F4F2EA;
+}
+
+.bloom-collection-planti .product-item__media--ratio img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-collection-planti .product-item:hover .product-item__media--ratio img {
+  transform: scale(1.04);
+}
+
+/* NEW & Sale Badges — Top Right Pill in Planti Olive/Leaf Green */
+.bloom-collection-planti .product__badges {
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  z-index: 4;
+}
+
+.bloom-collection-planti .product__badges-inner {
+  border-radius: 9999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 4px 10px !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.bloom-collection-planti .product__badges-new {
+  --badges-bg: #6B9E1E;
+  --badges-color: #FFFFFF;
+  background: #6B9E1E !important;
+  color: #FFFFFF !important;
+}
+
+.bloom-collection-planti .product__badges-sale {
+  --badges-bg: #DF7143;
+  --badges-color: #FFFFFF;
+  background: #DF7143 !important;
+  color: #FFFFFF !important;
+}
+
+.bloom-collection-planti .collection-filter.drawer .filter-action-bottom {
+  display: flex !important;
+  background-color: #FAF9F0 !important;
+  border-top-color: rgba(35, 67, 50, 0.12) !important;
+}
+
+.bloom-collection-planti .collection-filter.drawer .filter-action-bottom .btn-primary {
+  background: #234332 !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+}
+
+/* Clean Floating Pill Action Buttons (Quick Add / Quick View) */
+.bloom-collection-planti .product-item__button-action {
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+}
+
+.bloom-collection-planti .product-item__button {
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #234332 !important;
+  border: none !important;
+  box-shadow: 0 3px 10px rgba(35, 67, 50, 0.12) !important;
+}
+
+.bloom-collection-planti .product-item__button:hover {
+  background: #234332 !important;
+  color: #FFFFFF !important;
+}
+
+.bloom-collection-planti .product__add-cart {
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+  color: #234332 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 10px 18px !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(35, 67, 50, 0.14) !important;
+}
+
+.bloom-collection-planti .product__add-cart:hover {
+  background: #234332 !important;
+  color: #FFFFFF !important;
+}
+
+/* Card Info — Left-Aligned Editorial Hierarchy */
+.bloom-collection-planti .product-item__information {
+  text-align: left !important;
+  margin-top: 12px !important;
+  padding: 0 2px;
+}
+
+.bloom-collection-planti .product-item__vendor {
+  display: block;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #5C6B5E !important;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.bloom-collection-planti .product-item__name {
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  color: #1F2D24 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 4px !important;
+  text-align: left !important;
+}
+
+.bloom-collection-planti .product-item__name:hover {
+  color: #386D50 !important;
+}
+
+.bloom-collection-planti .product-item__price,
+.bloom-collection-planti .card-product-price {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #1F2D24 !important;
+  margin-top: 0 !important;
+}
+
+.bloom-collection-planti .card-product-price .price {
+  color: #1F2D24 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+.bloom-collection-planti .product__color-swatches {
+  justify-content: flex-start !important;
+  margin-top: 10px !important;
+  gap: 8px !important;
+  --col-gap: 8px !important;
+}
+
+.bloom-collection-planti .product__color-swatch {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(35, 67, 50, 0.22) !important;
+  box-shadow: none !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bloom-collection-planti .product__color-swatch.active {
+  box-shadow: 0 0 0 2px #FAF9F0, 0 0 0 3.5px #234332 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Editorial Promo Banner Card ("Bring nature home")
+   -------------------------------------------------------------------------- */
+.bloom-collection-planti .grid__item.promotion.bloom-cp-promo-item {
+  grid-column: span 2;
+  align-self: stretch;
+  display: flex;
+}
+
+@media screen and (max-width: 767.98px) {
+  .bloom-collection-planti .grid__item.promotion.bloom-cp-promo-item {
+    grid-column: 1 / -1;
+  }
+}
+
+.bloom-cp-promo-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 315px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: #DCD9CE;
+}
+
+@media screen and (max-width: 767.98px) {
+  .bloom-cp-promo-card {
+    min-height: 250px;
+  }
+}
+
+.bloom-cp-promo-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.bloom-cp-promo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bloom-cp-promo-card:hover .bloom-cp-promo-media img {
+  transform: scale(1.04);
+}
+
+.bloom-cp-promo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 32, 24, 0.05) 15%,
+    rgba(20, 32, 24, 0.38) 58%,
+    rgba(20, 32, 24, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+.bloom-cp-promo-content {
+  position: relative;
+  z-index: 3;
+  padding: 28px 30px;
+  max-width: 460px;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+@media screen and (max-width: 767.98px) {
+  .bloom-cp-promo-content {
+    padding: 22px 20px;
+  }
+}
+
+.bloom-cp-promo-heading {
+  font-family: "Instrument Serif", var(--font-heading-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+
+.bloom-cp-promo-subtitle {
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 18px 0;
+}
+
+.bloom-cp-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #234332;
+  font-family: "Plus Jakarta Sans", var(--font-body-family), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 11px 24px;
+  border-radius: 9999px;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.bloom-cp-promo-btn:hover {
+  background: #234332;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}

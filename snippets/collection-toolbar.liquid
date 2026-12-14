@@ -118,6 +118,22 @@
             {{- 'collections.toolbar.progress_bar.columns' | t: amount: 4 -}}
           </span>
         </grid-mode>
+        <grid-mode
+          class="grid-mode pointer hover-heading-color transition w-30 h-30 hidden inline-flex-1025 content-center tooltip relative grid-mode-5{% if products_column == 5 %} active{% endif %}"
+          data-grid-mode="5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="14" fill="none">
+            <g fill="currentColor">
+              <circle cx="2" cy="2" r="1.8"/><circle cx="7" cy="2" r="1.8"/><circle cx="12" cy="2" r="1.8"/><circle cx="17" cy="2" r="1.8"/><circle cx="22" cy="2" r="1.8"/>
+              <circle cx="2" cy="7" r="1.8"/><circle cx="7" cy="7" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="22" cy="7" r="1.8"/>
+              <circle cx="2" cy="12" r="1.8"/><circle cx="7" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="17" cy="12" r="1.8"/><circle cx="22" cy="12" r="1.8"/>
+            </g>
+          </svg>
+          <span class="visually-hidden">{{ 'collections.toolbar.progress_bar.columns' | t: amount: 5 }}</span>
+          <span class="tooltip-content invisible rounded-3 absolute pointer-none">
+            {{- 'collections.toolbar.progress_bar.columns' | t: amount: 5 -}}
+          </span>
+        </grid-mode>
         <view-mode
           class="grid-mode view-mode pointer hover-heading-color transition tooltip relative w-30 h-30 inline-flex content-center"
           data-view="list"

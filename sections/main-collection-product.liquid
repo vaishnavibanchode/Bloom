@@ -1,4 +1,5 @@
 {{ 'collection-page.css' | asset_url | stylesheet_tag }}
+{{ 'bloom-collection-planti.css' | asset_url | stylesheet_tag }}
 {% # theme-check-disable ContentForHeaderModification %}
 {%- capture content_for_query_string -%}
   {{ content_for_header }}
@@ -48,7 +49,7 @@
 {% if enable_filtering and filter_layout == 'vertical' %}--col-width: 27rem;--col-gap: 3rem;{% endif %} {% if enable_filtering and filter_layout == 'vertical' and section_width != 'default' %}--col-gap-desktop: 6rem;{% endif %}{% if enable_filtering and filter_layout == 'vertical' and section_width == 'default' %}--col-gap: 3rem;{% endif %}  --section-pt: {{ section_st.padding_top }}; --section-pb: {{ section_st.padding_bottom }};
 {%- endcapture -%}
 <section
-  class="section{% if section_st.padding_top < 30 %} pt-min{% endif %}{% if section_st.padding_bottom < 30 %} pb-min{% endif %} sec__collection-main {{ scroll_animation }} bls-image-js"
+  class="section{% if section_st.padding_top < 30 %} pt-min{% endif %}{% if section_st.padding_bottom < 30 %} pb-min{% endif %} sec__collection-main bloom-collection-planti {{ scroll_animation }} bls-image-js"
   data-section-id="{{ section.id }}"
   style="{{ style_padding | strip | strip_newlines }}"
 >
@@ -168,51 +169,73 @@
                   data-view-mode="{{ products_column }}"
                 >
                   {%- liquid
-                    assign banner_positions = section_st.promotion_postion
+                    assign banner_positions = section_st.promotion_postion | plus: 0
                     assign cp = paginate.current_page | minus: 1
                     assign midnum = section_st.items_to_show | times: cp
-                    assign found = false
+                    assign promo_rendered = false
+                    assign show_promo = false
+                    if view != 'list' and paginate.current_page == 1
+                      if section_st.enable_promotion_banner or section_st.promotion_image != blank
+                        assign show_promo = true
+                      endif
+                    endif
+                    assign promo_heading = section_st.promotion_heading | default: 'Bring nature home'
+                    assign promo_subtitle = section_st.promotion_subtitle | default: 'Fresh greenery to brighten every corner of your space'
+                    assign promo_btn = section_st.promotion_button_label | default: 'SHOP NOW'
+                    assign promo_href = section_st.promotion_link | default: routes.all_products_collection_url
                   -%}
+                  {%- capture promo_card_html -%}
+                    <motion-element
+                      data-motion="fade-up-lg"
+                      hold
+                      class="grid__item promotion bloom-cp-promo-item block"
+                    >
+                      <div class="bloom-cp-promo-card">
+                        <div class="bloom-cp-promo-media">
+                          {%- if section_st.promotion_image != blank -%}
+                            {%- assign image_alt = section_st.promotion_image.alt | default: promo_heading -%}
+                            {% render 'responsive-image',
+                              type: 'other',
+                              image: section_st.promotion_image,
+                              image_alt: image_alt,
+                              container: section_width,
+                              colunm: 2,
+                              colunm_mobile: 1,
+                              padding: section_st.column_gap
+                            %}
+                          {%- else -%}
+                            <img
+                              src="{{ 'bloom-paired-lifestyle-3.jpg' | asset_url }}"
+                              alt="{{ promo_heading | escape }}"
+                              loading="lazy"
+                              width="960"
+                              height="720"
+                            >
+                          {%- endif -%}
+                        </div>
+                        <div class="bloom-cp-promo-overlay" aria-hidden="true"></div>
+                        <div class="bloom-cp-promo-content">
+                          {%- if promo_heading != blank -%}
+                            <h2 class="bloom-cp-promo-heading">{{ promo_heading }}</h2>
+                          {%- endif -%}
+                          {%- if promo_subtitle != blank -%}
+                            <p class="bloom-cp-promo-subtitle">{{ promo_subtitle }}</p>
+                          {%- endif -%}
+                          {%- if promo_btn != blank -%}
+                            <a href="{{ promo_href }}" class="bloom-cp-promo-btn">{{ promo_btn }}</a>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    </motion-element>
+                  {%- endcapture -%}
                   {%- for product in collection.products -%}
                     {%- liquid
                       assign index = forloop.index0 | plus: 1 | plus: midnum
-                      assign item_int = banner_positions | plus: 0
-                      if item_int == index
-                        assign found = true
-                      endif
                     -%}
-                    {%- if found and section_st.promotion_image != blank and view != 'list' -%}
-                      {%- if section_st.promotion_postion == index -%}
-                        <motion-element
-                          data-motion="fade-up-lg"
-                          hold
-                          class="grid__item promotion block"
-                        >
-                          <div class="product__promotion-banner">
-                            <a
-                              {% if section_st.promotion_link == blank %}
-                                role="link" aria-disabled="true"
-                              {% else %}
-                                href="{{ section_st.promotion_link }}"
-                              {% endif %}
-                              aria-label="{{ section_st.promotion_image.alt }}"
-                            >
-                              {%- assign image_alt = section_st.promotion_image.alt | default: 'product' -%}
-                              {% render 'responsive-image',
-                                type: 'other',
-                                image: section_st.promotion_image,
-                                image_alt: image_alt,
-                                class: 'rounded',
-                                container: section_width,
-                                colunm: column,
-                                colunm_mobile: section_st.items_per_row_mobile,
-                                padding: section_st.column_gap
-                              %}
-                            </a>
-                          </div>
-                        </motion-element>
-                      {% endif %}
-                    {% endif %}
+                    {%- if show_promo and promo_rendered == false and banner_positions == index -%}
+                      {{ promo_card_html }}
+                      {%- assign promo_rendered = true -%}
+                    {%- endif -%}
                     <div
                       class="grid__item{% if pagination == 'load_more_button' or pagination == 'infinit_scrolling' %} loadmore-item{% endif %}"
                     >
@@ -230,6 +253,7 @@
                           enable_short_description: true,
                           template_enable_color_swatches: true,
                           template_enable_product_badges: true,
+                          planti_collection_card: true,
                           type: 'list',
                           indexFor: forloop.index,
                           type_collections: 'true',
@@ -252,6 +276,7 @@
                           template_enable_color_swatches: true,
                           template_enable_product_badges: true,
                           template_enable_product_short_description: true,
+                          planti_collection_card: true,
                           type: 'grid',
                           type_collections: 'true',
                           indexFor: forloop.index,
@@ -264,6 +289,9 @@
                       {% endif %}
                     </div>
                   {%- endfor -%}
+                  {%- if show_promo and promo_rendered == false -%}
+                    {{ promo_card_html }}
+                  {%- endif -%}
                 </div>
                 {%- if paginate.pages > 1 -%}
                   {% render 'pagination',
@@ -476,10 +504,34 @@
       "content": "t:sections.collection-main.settings.header.promotion"
     },
     {
+      "type": "checkbox",
+      "id": "enable_promotion_banner",
+      "label": "Enable editorial promo card",
+      "default": true
+    },
+    {
       "type": "image_picker",
       "id": "promotion_image",
       "label": "t:sections.collection-main.settings.promotion.image",
       "info": "t:sections.collection-main.settings.header.info"
+    },
+    {
+      "type": "text",
+      "id": "promotion_heading",
+      "label": "Promo heading",
+      "default": "Bring nature home"
+    },
+    {
+      "type": "text",
+      "id": "promotion_subtitle",
+      "label": "Promo subtitle",
+      "default": "Fresh greenery to brighten every corner of your space"
+    },
+    {
+      "type": "text",
+      "id": "promotion_button_label",
+      "label": "Promo button label",
+      "default": "SHOP NOW"
     },
     {
       "type": "url",
@@ -493,7 +545,7 @@
       "min": 1,
       "max": 7,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "type": "header",

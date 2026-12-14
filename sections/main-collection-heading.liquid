@@ -1,3 +1,4 @@
+{{ 'bloom-collection-planti.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign section_st = section.settings
   assign section_width = section_st.section_width
@@ -18,7 +19,7 @@
 {%- endcapture -%}
 {%- if section.blocks.size > 0 -%}
   <div
-    class="section remove_spacing sec__page-heading color-{{ color_scheme }} gradient{% if image_bg != blank %} bg-transparent relative mb-60{% else %} mb-60{% endif %} flex align-center justify-content-{{ section_st.alignment }}"
+    class="section remove_spacing sec__page-heading bloom-collection-heading color-{{ color_scheme }} gradient{% if image_bg != blank %} bg-transparent relative{% endif %} flex align-center justify-content-{{ section_st.alignment }}"
     style="{{ style | strip | strip_newlines }}"
   >
     {% if show_collection_image or background_image != blank %}

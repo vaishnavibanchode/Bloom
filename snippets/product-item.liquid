@@ -483,8 +483,10 @@
       <div class="product-item__information word-break{% if type == 'list' or type == 'sticky' %} text-start align-self-center type-list{% else %} text-{{ settings.product_alignment }} mt-15{% endif %}">
         {% comment %} Product item vendor {% endcomment %}
         {%- if template_enable_product_vendor == true -%}
-          {%- if show_vendor -%}
-            <div class="product-item__vendor dark-grey">{{ card_product.vendor }}</div>
+          {%- if show_vendor or planti_collection_card -%}
+            {%- if card_product.vendor != blank -%}
+              <div class="product-item__vendor dark-grey">{{ card_product.vendor }}</div>
+            {%- endif -%}
           {%- endif -%}
         {% endif %}
         {% comment %} Product item title {% endcomment %}
